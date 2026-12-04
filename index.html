@@ -44,7 +44,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; margin: 0; f
 .icons { display: flex; gap: 12px; margin-top: 40px; }
 .icons img { width: 48px; height: 48px; border-radius: 12px; }
 
-.apps { display: grid; padding: 56px 0 96px; }
+.apps { display: grid; padding-block: 56px 96px; }
 .app { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 32px; align-items: start; padding: 34px 0; border-top: 1px solid var(--line); }
 .app:last-child { border-bottom: 1px solid var(--line); }
 .app .head { display: flex; align-items: center; gap: 14px; }
@@ -170,9 +170,9 @@ html[data-theme="light"] .support .err { color: #d12c2c; }
     <p class="sub">Programme für deinen PC – oder doch lieber Musik.</p>
     <div class="tiles">
       <a class="tile" href="#apps" style="--tint: var(--sky)">
-        <div class="imgs" aria-hidden="true"><img src="winclean/icon.png" alt=""><img src="pebble/icon.png" alt=""><img src="idock-app/icon.png" alt=""></div>
+        <div class="imgs" aria-hidden="true"><img src="winclean/icon.png" alt=""><img src="pebble/icon.png" alt=""><img src="idock-app/icon.png" alt=""><img src="itape.png" alt=""></div>
         <h2>Newcall Apps</h2>
-        <p>WinClean, Pebble und iDock – Programme für Windows und iPhone. Gratis laden.</p>
+        <p>WinClean, Pebble, iDock und iTape für Windows und iPhone. Gratis laden.</p>
         <span class="go">Zu den Apps <span>→</span></span>
       </a>
       <a class="tile" href="musik/" style="--tint: #ff3d6e">
@@ -194,6 +194,7 @@ html[data-theme="light"] .support .err { color: #d12c2c; }
       <a href="winclean/">WinClean</a>
       <a href="pebble/">Pebble</a>
       <a href="idock-app/">iDock</a>
+      <a href="itape/">iTape</a>
       <a class="opt" href="#launcher">Launcher</a>
       <a class="opt" href="#unterstuetzen">Unterstützen</a>
     </div>
@@ -205,13 +206,13 @@ html[data-theme="light"] .support .err { color: #d12c2c; }
     <div class="wrap">
       <p class="eyebrow">Programme für Windows</p>
       <h1 style="margin-top:12px">Kleine Programme, die Windows angenehmer machen.</h1>
-      <p class="lead">WinClean räumt auf, Pebble zeigt Musik und Mitteilungen oben am Bildschirm, iDock macht dein iPhone zur Fernbedienung für den PC. Alle drei sind gratis, Updates kommen von selbst.</p>
+      <p class="lead">WinClean räumt auf, Pebble zeigt Musik und Mitteilungen oben am Bildschirm, iDock macht dein iPhone zur Fernbedienung für den PC, und mit iTape hast du deine eigenen Songs überall dabei. Alle sind gratis, Updates kommen von selbst.</p>
       <div class="hero-cta">
         <a class="btn btn-free" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe"><svg><use href="#i-down"/></svg>Newcall Launcher gratis laden</a>
-        <small>Gratis, ohne Konto, ohne Werbung. Ein Programm installiert und aktualisiert alle drei.</small>
+        <small>Gratis, ohne Konto, ohne Werbung. Ein Programm installiert und aktualisiert alle.</small>
       </div>
       <div class="icons" aria-hidden="true">
-        <img src="winclean/icon.png" alt=""><img src="pebble/icon.png" alt=""><img src="idock-app/icon.png" alt="">
+        <img src="winclean/icon.png" alt=""><img src="pebble/icon.png" alt=""><img src="idock-app/icon.png" alt=""><img src="itape.png" alt="">
       </div>
     </div>
   </section>
@@ -258,6 +259,18 @@ html[data-theme="light"] .support .err { color: #d12c2c; }
         <p class="upsell">Alle Funktionen 7 Tage testen, danach 3,99&nbsp;€/Monat</p>
       </div>
     </article>
+    <article class="app" style="--tint: #ff4d6d">
+      <div>
+        <div class="head"><img src="itape.png" alt=""><div><h2>iTape</h2><p class="tag">Deine Songs, überall</p></div></div>
+        <p class="desc">Lade deine eigenen Songs am PC hoch, hör sie am iPhone und teile sie mit einem Link. Läuft direkt im Browser und lässt sich am iPhone als App auf den Home-Bildschirm legen.</p>
+        <ul><li>iPhone und PC</li><li>Privat teilen</li><li>Versionen und Kommentare</li><li>Offline hören</li></ul>
+      </div>
+      <div class="side">
+        <div class="price">Gratis<small>20 Songs, auch ohne Konto</small></div>
+        <a class="btn btn-free" href="itape/">iTape öffnen</a>
+        <p class="upsell">Bald mit Abo: 100 Songs für 3,99&nbsp;€/Monat</p>
+      </div>
+    </article>
     <article class="app app-soon" style="--tint: var(--violet)">
       <div>
         <div class="head"><img src="reelstudio.png" alt=""><div><h2>ReelStudio</h2><p class="tag">Erklär-Reels mit KI · Vorschau</p></div></div>
@@ -277,7 +290,7 @@ html[data-theme="light"] .support .err { color: #d12c2c; }
       <div>
         <p class="eyebrow">Newcall Launcher</p>
         <h2>Einmal laden.<br>Alles mit einem Klick.</h2>
-        <p class="lead2">Der Launcher ist dein Startpunkt: Er installiert WinClean, Pebble und iDock und zeigt dir, wenn es eine neue Version gibt. Nie wieder etwas neu von der Website laden.</p>
+        <p class="lead2">Der Launcher ist dein Startpunkt: Er installiert WinClean, Pebble, iDock und iTape und zeigt dir, wenn es eine neue Version gibt. Nie wieder etwas neu von der Website laden.</p>
         <a class="btn btn-free" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe"><svg><use href="#i-down"/></svg>Launcher gratis laden</a>
       </div>
       <ol>
