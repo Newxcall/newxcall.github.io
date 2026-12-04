@@ -311,6 +311,8 @@ button.kpi:hover { border-color: rgba(255,255,255,.18); }
               <button type="button" data-q="services"><i data-ic="price"></i>Preise ändern</button>
               <button type="button" data-q="web"><i data-ic="edit"></i>Website bearbeiten</button>
               <button type="button" data-q="search"><i data-ic="search"></i>Jemanden suchen</button>
+              <button type="button" data-q="itape"><i data-ic="key"></i>iTape-Lizenzen</button>
+              <button type="button" data-q="itape-open"><i data-ic="music"></i>iTape öffnen</button>
             </div>
           </div>
         </div>
@@ -323,14 +325,14 @@ button.kpi:hover { border-color: rgba(255,255,255,.18); }
       <!-- ===== ABOS & SCHLÜSSEL ===== -->
       <section class="page" data-page="keys">
         <div class="ph">
-          <div><p class="eyebrow">Newcall Apps</p><h1>Abos &amp; Schlüssel</h1><p class="lead">Zahlende Abos und kostenlose Schlüssel für WinClean, Pebble und iDock. Klick auf einen Eintrag für alle Aktionen (kopieren, verlängern, PCs zurücksetzen, sperren …).</p></div>
+          <div><p class="eyebrow">Newcall Apps</p><h1>Abos &amp; Schlüssel</h1><p class="lead">Zahlende Abos und kostenlose Schlüssel für WinClean, Pebble, iDock und iTape. Klick auf einen Eintrag für alle Aktionen (kopieren, verlängern, PCs zurücksetzen, sperren …).</p></div>
           <div class="ph-acts"><button class="btn btn-go btn-s" id="grantOpen">+ Schlüssel verschenken</button></div>
         </div>
         <div class="kpis" id="keyKpis"></div>
         <div class="bar">
           <input type="search" id="q" placeholder="Suchen: Name, E-Mail, Schlüssel …">
           <div class="chips" id="filter"><button data-v="all" class="on">Alle</button><button data-v="active">Aktiv</button><button data-v="abo">Zahlende</button><button data-v="frei">Kostenlos</button><button data-v="off">Beendet</button></div>
-          <select id="prod" aria-label="Programm"><option value="all">Alle Programme</option><option value="kehrwerk">WinClean</option><option value="pebble">Pebble</option><option value="idock">iDock</option></select>
+          <select id="prod" aria-label="Programm"><option value="all">Alle Programme</option><option value="kehrwerk">WinClean</option><option value="pebble">Pebble</option><option value="idock">iDock</option><option value="itape">iTape</option></select>
           <button class="btn btn-ghost btn-s" id="keysCsv" title="Liste als Tabelle herunterladen">CSV</button>
           <button class="btn btn-ghost btn-s" id="reload">Neu laden</button>
         </div>
@@ -576,7 +578,7 @@ button.kpi:hover { border-color: rgba(255,255,255,.18); }
     <div id="grantFormBox">
       <div class="grid2">
         <div><label class="small" for="gProduct">Programm</label>
-          <select id="gProduct"><option value="kehrwerk">WinClean</option><option value="pebble">Pebble</option><option value="idock">iDock</option></select></div>
+          <select id="gProduct"><option value="kehrwerk">WinClean</option><option value="pebble">Pebble</option><option value="idock">iDock</option><option value="itape">iTape</option></select></div>
         <div><label class="small" for="gUntil">Gültig</label>
           <select id="gUntil"><option value="0">unbegrenzt</option><option value="30">30 Tage</option><option value="90">90 Tage</option><option value="365">1 Jahr</option></select></div>
         <div><label class="small" for="gName">Name</label><input id="gName" placeholder="z. B. Alex"></div>
@@ -614,7 +616,7 @@ button.kpi:hover { border-color: rgba(255,255,255,.18); }
   var token = '';
   try { token = sessionStorage.getItem('kwAdmin') || ''; } catch (e) {}
   var $ = function (id) { return document.getElementById(id); };
-  var NAMES = { kehrwerk: 'WinClean', pebble: 'Pebble', idock: 'iDock' };
+  var NAMES = { kehrwerk: 'WinClean', pebble: 'Pebble', idock: 'iDock', itape: 'iTape' };
   var DAY = 86400;
 
   // Alle Daten liegen nur im Speicher dieses Tabs (nichts im Browser gespeichert).
@@ -994,6 +996,8 @@ button.kpi:hover { border-color: rgba(255,255,255,.18); }
       if (q === 'grant') return openGrant();
       if (q === 'search') return openPalette();
       if (q === 'orders') { go('orders'); setChip('mfilter', 'offen'); return renderOrders(); }
+      if (q === 'itape') { go('keys'); $('prod').value = 'itape'; return renderKeys(); }
+      if (q === 'itape-open') return window.open('https://newxcall.github.io/itape/', '_blank', 'noopener');
       go(q);
     });
   });
@@ -1174,7 +1178,7 @@ button.kpi:hover { border-color: rgba(255,255,255,.18); }
         fields([['Name', esc(r.name || '(keiner angegeben)')], ['Konto', r.account ? esc(r.account) : 'nicht angemeldet'], ['Launcher', esc(r.launcher)],
           ['Zuerst gesehen', dateTime(r.first_seen)], ['Zuletzt gesehen', dateTime(r.last_seen) + ' (' + ago(r.last_seen) + ')']]),
         { h: 'Programme', html: '<dl class="fields">' + appsHtml + '</dl>' },
-        missing.length ? { h: 'Gratis freischalten', acts: [{ label: missing.length === 3 ? 'Alles gratis' : 'Rest gratis', cls: 'btn-go', fn: function (b) { grant(b, [], 'Alles'); } }]
+        missing.length ? { h: 'Gratis freischalten', acts: [{ label: missing.length === Object.keys(NAMES).length ? 'Alles gratis' : 'Rest gratis', cls: 'btn-go', fn: function (b) { grant(b, [], 'Alles'); } }]
           .concat(missing.map(function (p) { return { label: NAMES[p] + ' gratis', fn: function (b) { grant(b, [p], NAMES[p]); } }; })),
           hint: 'Es entsteht ein kostenloser Schlüssel ohne Abo, den der Launcher beim nächsten Start einträgt.' } : { h: 'Gratis freischalten', html: '<p class="d-hint">Alle Programme sind auf diesem Gerät schon freigeschaltet.</p>' },
         { h: 'Weiteres', acts: [
