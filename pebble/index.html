@@ -394,6 +394,41 @@ html[data-theme="light"] :is(.bezel, .phone, .deck, .card-pill, .mini-pill, .pil
 html[data-theme="light"] :is(.bezel, .phone, .deck, .card-pill, .mini-pill, .pill, .size .mini, .dark-ui) { color: var(--fg); }
 html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .badge { color: var(--green); }
 </style>
+<style id="nc-designs">
+/* Designs und Formen: echte Aufnahmen aus Pebble (Bildtests shapes/shapecolor/picture/winter), umschaltbar */
+.designs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; align-items: start; }
+.shape-list { display: grid; gap: 4px; }
+.shape-list button { display: grid; gap: 2px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid transparent; background: transparent;
+  color: var(--fg); font: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+.shape-list button b { font-size: 17px; font-weight: 600; }
+.shape-list button span { font-size: 15px; color: var(--muted); line-height: 1.45; }
+.shape-list button:hover { background: var(--surface); }
+.shape-list button[aria-selected="true"] { background: var(--surface); border-color: var(--line); }
+.shape-list button[aria-selected="false"] span { display: none; }
+.shape-stage { margin: 0; border-radius: 16px; background: #3a3d45; overflow: hidden; min-height: 420px; display: flex; justify-content: center; align-items: flex-start; padding: 0 12px; }
+.shape-stage img { display: block; max-width: 100%; height: auto; }
+.shape-stage img[hidden] { display: none; }
+.stage-note { margin-top: 10px; font-size: 14px; color: var(--dim); }
+.seasons { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; align-items: start; }
+.seasons h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.seasons p { color: var(--muted); margin-top: 8px; }
+.season-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.season-row figure { margin: 0; }
+.season-row img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: top center; border-radius: 12px; background: #3b3d46; }
+.season-row figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.design-facts { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.design-facts div { background: var(--surface); padding: 24px; }
+.design-facts h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.design-facts p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 900px) {
+  .designs, .seasons { grid-template-columns: minmax(0, 1fr); }
+  .shape-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .shape-list button { padding: 8px 14px; white-space: nowrap; }
+  .shape-list button span { display: none; }
+  .design-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) { .shape-stage { min-height: 0; padding-bottom: 12px; } .season-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
 <style>.all-apps{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.all-apps:hover{color:var(--fg)}</style>
 </head>
 <body>
@@ -428,6 +463,11 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
   <symbol id="i-tray" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 13.5 6.5 5h11l2.5 8.5V19H4zM4 13.5h4.5l1 2h5l1-2H20"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 4 8.5 4.5L12 13 3.5 8.5zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4.5 17a8 8 0 1 1 15 0M12 14l3.5-4.5"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2zM20 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM17 17v1a3 3 0 0 1-3 3h-2"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M21 10.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5.5" y="9.5" width="8" height="5" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12.5h2M14 12.5h2M8 16.5h2M14 16.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="#fff" d="M12 3.5c-4.97 0-9 3.36-9 7.5 0 2.3 1.25 4.36 3.2 5.73L5.5 20.5l4.1-2.2c.77.15 1.57.2 2.4.2 4.97 0 9-3.36 9-7.5s-4.03-7.5-9-7.5z"/></symbol>
 </svg>
 
@@ -437,6 +477,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Pebble</a>
     <div class="nav-links">
       <a href="#so">So geht's</a>
+      <a href="#designs">Designs</a>
       <a href="#funktionen">Funktionen</a>
       <a href="#stream">Stream</a>
       <a href="#details">Details</a>
@@ -552,6 +593,53 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
           <h3>Öffnet sich</h3>
           <p>Ein Klick oder die Maus darüber, und du steuerst alles direkt in der Pille. Ohne Fensterwechsel.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESIGNS ================= -->
+  <section class="sec" id="designs" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Neu · Designs</p>
+        <h2>Fünf Formen. Deine Farbe.</h2>
+        <p>Die klassische Insel oder eine der neuen Formen. Jede bekommt auf Wunsch eine eigene Farbe und den Jahreszeiten-Effekt.</p>
+      </div>
+      <div class="designs">
+        <div class="shape-list" role="tablist" aria-label="Formen">
+          <button type="button" role="tab" aria-selected="true" data-shape="insel"><b>Insel</b><span>Das Original: schwarz, rund, unauffällig. Mit den Designs Schwarz, Graphit, Glas, Nacht, Hell, Auto oder einer eigenen Farbe.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-shape="milchglas"><b>Milchglas</b><span>Dein Hintergrundbild, weich verschwommen. Hell und ruhig, die Schrift bleibt überall lesbar.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-shape="farbflaeche"><b>Farbfläche</b><span>Links das Cover als Quadrat, rechts eine Fläche in der Farbe des Songs oder in deiner Farbe.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-shape="bild"><b>Bild</b><span>Mit Musik füllt das Cover die ganze Pille. Ohne Musik eine Landschaft passend zur Tageszeit, Nordlicht, Meer, Wald oder dein eigenes Foto.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-shape="kacheln"><b>Kacheln</b><span>Cover, Song, Steuerung und Lautstärke auf eigenen Kacheln, wie kleine Widgets.</span></button>
+        </div>
+        <div>
+          <figure class="shape-stage">
+            <img src="bilder/form_insel.webp" width="400" height="229" alt="Pebble als Insel mit geöffneter Musik" data-shape="insel">
+            <img src="bilder/form_milchglas.webp" width="400" height="229" alt="Pebble als Milchglas mit geöffneter Musik" data-shape="milchglas" loading="lazy" hidden>
+            <img src="bilder/form_farbflaeche.webp" width="560" height="208" alt="Pebble als Farbfläche in Salbeigrün mit Cover" data-shape="farbflaeche" loading="lazy" hidden>
+            <img src="bilder/form_bild.webp" width="400" height="396" alt="Pebble als Bild mit Cover im Hintergrund" data-shape="bild" loading="lazy" hidden>
+            <img src="bilder/form_kacheln.webp" width="587" height="227" alt="Pebble als Kacheln mit Cover, Steuerung und Lautstärke" data-shape="kacheln" loading="lazy" hidden>
+          </figure>
+          <p class="stage-note">Echte Aufnahmen aus Pebble. Rechtsklick auf die Pille → Einstellungen → Aussehen.</p>
+        </div>
+      </div>
+      <div class="seasons">
+        <div>
+          <h3>Jahreszeiten</h3>
+          <p>Blüten im Frühling, Glühwürmchen im Sommer, Blätter im Herbst und Schnee im Winter. Pebble wechselt am Monatsanfang von selbst, zu jeder Form und auch in der Discord-Pille.</p>
+        </div>
+        <div class="season-row">
+          <figure><img src="bilder/zeit_fruehling.webp" alt="Pille mit Frühlings-Effekt" loading="lazy"><figcaption>Frühling</figcaption></figure>
+          <figure><img src="bilder/zeit_sommer.webp" alt="Pille mit Sommer-Effekt" loading="lazy"><figcaption>Sommer</figcaption></figure>
+          <figure><img src="bilder/zeit_herbst.webp" alt="Pille mit Herbst-Effekt" loading="lazy"><figcaption>Herbst</figcaption></figure>
+          <figure><img src="bilder/zeit_winter.webp" alt="Pille mit Schneefall" loading="lazy"><figcaption>Winter</figcaption></figure>
+        </div>
+      </div>
+      <div class="design-facts">
+        <div><h3>Eigene Farbe</h3><p>Für Milchglas, Farbfläche, Bild und Kacheln: Farbe aus der Liste, per Regler oder mit der Pipette vom Bildschirm.</p></div>
+        <div><h3>Cover im Hintergrund</h3><p>Die Musik-Ansicht nimmt die Farben des Covers auf, ruhig oder kräftig. Beim Aufklappen fliegt das Cover mit.</p></div>
+        <div><h3>Passt auf jeden Bildschirm</h3><p>Auf HD-Bildschirmen und Laptops werden die neuen Formen etwas kleiner, die Schrift bleibt gut lesbar.</p></div>
       </div>
     </div>
   </section>
@@ -685,7 +773,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
         <div class="detail"><svg><use href="#i-key"/></svg><h3>Feststelltaste</h3><p>Kurze Anzeige beim Umschalten von Feststell- und Num-Taste.</p></div>
         <div class="detail"><svg><use href="#i-copy"/></svg><h3>Kopiert und Screenshots</h3><p>„Kopiert“-Hinweis und Vorschau bei Screenshots. Der Text selbst wird nie gezeigt.</p></div>
         <div class="detail"><svg><use href="#i-plug"/></svg><h3>Geräte und Akku</h3><p>Headset, Bluetooth und USB verbunden oder getrennt, Akku beim Einstecken.</p></div>
-        <div class="detail"><svg><use href="#i-palette"/></svg><h3>Vier Designs</h3><p>Schwarz, Graphit, Glas und Nacht. Größe, Schrift und Abstand einstellbar.</p></div>
+        <div class="detail"><svg><use href="#i-palette"/></svg><h3>Designs und Formen</h3><p>Fünf Formen, sieben Designs, eigene Farben und Jahreszeiten. Größe, Schrift und Abstand einstellbar.</p></div>
         <div class="detail"><svg><use href="#i-leaf"/></svg><h3>Sparsam</h3><p>Reagiert auf Ereignisse statt ständig nachzufragen. Im Ruhezustand braucht Pebble praktisch keine Rechenzeit.</p></div>
         <div class="detail"><svg><use href="#i-lock"/></svg><h3>Bleibt bei dir</h3><p>Der Mitteilungsverlauf liegt nur im Arbeitsspeicher. Nachrichteninhalte werden nie gespeichert.</p></div>
         <div class="detail"><svg><use href="#i-idle"/></svg><h3>Ein Gesicht</h3><p>In Ruhe blinzelt Pebble, schaut sich um und freut sich mit dir. Nach Mitternacht wird es müde, zu Weihnachten trägt es Deko, und kitzeln lässt es sich auch.</p></div>
@@ -698,6 +786,14 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
         <div class="detail"><svg><use href="#i-plug"/></svg><h3>Bluetooth-Akku</h3><p>Beim Verbinden zeigt Pebble, wie voll Kopfhörer und andere Bluetooth-Geräte noch sind.</p></div>
         <div class="detail"><svg><use href="#i-key"/></svg><h3>Mit der Tastatur</h3><p>Pebble lässt sich auch ganz ohne Maus öffnen und bedienen. Tastenkombinationen legst du selbst fest.</p></div>
         <div class="detail"><svg><use href="#i-copy"/></svg><h3>Einstellungen mitnehmen</h3><p>Alles als Datei sichern und auf dem nächsten PC wieder laden. Passwörter bleiben auf dem alten PC.</p></div>
+        <div class="detail"><svg><use href="#i-headset"/></svg><h3>Discord</h3><p>Im Call zeigt eine eigene Pille, wer spricht, mit Bild und Leuchten. Mikro und Ton per Klick, auf Wunsch auf einem zweiten Bildschirm.</p></div>
+        <div class="detail"><svg><use href="#i-wave"/></svg><h3>FL Studio</h3><p>Projekt, Tempo, Tonart und Lautheit in der Pille, fertige Exporte zum Herausziehen und eine Warnung, wenn die CPU knapp wird.</p></div>
+        <div class="detail"><svg><use href="#i-music"/></svg><h3>iTape</h3><p>Eigene Songs aus iTape mit Liedtext, auf Wunsch weich zwischen Spotify-Songs gemischt.</p></div>
+        <div class="detail"><svg><use href="#i-battery"/></svg><h3>Akku-Pille</h3><p>Laptop, Maus, Kopfhörer und andere Bluetooth-Geräte auf einen Blick, mit Warnung, bevor etwas leer ist.</p></div>
+        <div class="detail"><svg><use href="#i-tools"/></svg><h3>Werkzeuge</h3><p>Rechner, Aufgaben, Farbpipette und Sprachnotiz, direkt in der Pille.</p></div>
+        <div class="detail"><svg><use href="#i-copy"/></svg><h3>Zwischenablage-Verlauf</h3><p>Die letzten 20 kopierten Texte, antippen kopiert sie wieder. Nur im Arbeitsspeicher, Passwort-Manager nie.</p></div>
+        <div class="detail"><svg><use href="#i-clock"/></svg><h3>Bildschirmzeit</h3><p>Wie lange du heute am PC warst, mit kurzem Tagesrückblick und Erinnerung an Trinken und Augenpausen.</p></div>
+        <div class="detail"><svg><use href="#i-game"/></svg><h3>Spiele und Steam</h3><p>Steam-Downloads mit Tempo, Spielzeit, und ob dein Minecraft-Server online ist.</p></div>
       </div>
     </div>
   </section>
@@ -717,7 +813,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
             <li><svg><use href="#i-tick"/></svg>Für immer: Pille mit Musik, Akku, Timer und Uhr</li>
             <li><svg><use href="#i-tick"/></svg>Für immer: per eigener Tastenkombination komplett unsichtbar</li>
             <li><svg><use href="#i-tick"/></svg>7 Tage: alle Funktionen testen</li>
-            <li class="no"><svg><use href="#i-lockp"/></svg>Mac-Dock, Lautstärke und Mixer, Spotify, OBS und Twitch, Wetter, Termine, Mitteilungen, Songtext, Datei-Ablage, Profile und Leistungsanzeige nur mit Abo</li>
+            <li class="no"><svg><use href="#i-lockp"/></svg>Neue Formen und Jahreszeiten, Discord, FL Studio, Akku-Pille, Werkzeuge, Mac-Dock, Lautstärke und Mixer, Spotify, OBS und Twitch, Wetter, Termine, Mitteilungen, Songtext, Datei-Ablage, Profile und Leistungsanzeige nur mit Abo</li>
           </ul>
           <div class="cta">
             <a class="btn btn-big btn-gratis" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe" data-download><svg><use href="#i-down"/></svg>Gratis laden</a>
@@ -900,6 +996,18 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
         err.textContent = (m && m !== 'Failed to fetch' && m.indexOf('JSON') < 0) ? m : 'Keine Verbindung zum Lizenz-Dienst. Bitte später noch einmal versuchen.';
         buy.disabled = false; buy.textContent = 'Abo abschließen';
       });
+  });
+})();
+</script>
+<script>
+/* Formen umschalten */
+(function () {
+  var tabs = document.querySelectorAll('.shape-list [data-shape]'), imgs = document.querySelectorAll('.shape-stage img');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      imgs.forEach(function (i) { i.hidden = i.dataset.shape !== t.dataset.shape; });
+    });
   });
 })();
 </script>
