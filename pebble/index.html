@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pebble für Windows</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Pebble zeigt Musik, Mitteilungen, Timer und deinen Stream in einer Pille oben am Windows-Bildschirm. Dazu ein großes Menü, eine eigene Taskleiste und fertige Looks.">
+<meta name="description" content="Pebble zeigt Musik, Mitteilungen, Timer und deinen Stream in einer Pille oben am Windows-Bildschirm. Dazu ein großes Menü, Widgets für den Desktop, eine eigene Taskleiste und fertige Looks.">
 <link rel="canonical" href="https://newxcall.github.io/pebble/">
 <link rel="icon" href="icon.png">
 <meta property="og:type" content="website">
@@ -369,15 +369,17 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 /* Große Funktionen: Text neben echter Aufnahme */
 .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 52px; align-items: center; }
 .feat + .feat { margin-top: 96px; }
+.feat.rev { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .feat.rev > div { order: 2; }
 .feat h3 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.12; }
 .feat p, .duo p { color: var(--muted); margin-top: 14px; max-width: 54ch; }
 .shot { margin: 0; border-radius: 16px; background: linear-gradient(165deg, #75868f, #46525b); padding: 28px; }
 .shot.top { padding-top: 0; }
 .shot img { display: block; width: 100%; height: auto; }
+.shot.full { padding: 0; overflow: hidden; }
 .bars { margin: 40px 0 0; }
 .bars img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 40px; align-items: start; }
 .duo figure { margin: 0 0 22px; }
 .duo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
 .duo h3 { font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
@@ -396,7 +398,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 .fold summary { font-weight: 600; justify-content: flex-start; }
 .fold .steps { margin-top: 18px; }
 @media (max-width: 900px) {
-  .feat, .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .feat, .feat.rev, .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .feat.rev > div { order: 0; }
   .feat + .feat { margin-top: 64px; }
   .duo { gap: 52px; }
@@ -555,13 +557,23 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
       <article class="feat" id="menue">
         <div>
           <h3>Großes Menü</h3>
-          <p>Halt die aufgeklappte Pille gedrückt und zieh sie nach unten, dann wächst sie zum Menü. Dort startest du Programme, rechnest etwas aus, schreibst Notizen und suchst im Web. Der Browser hat Tabs und Favoriten und zeigt Videos im Vollbild.</p>
-          <p>Wenn du auf der Startseite nach unten scrollst, kommt ein Task-Manager. <span class="kbd">Strg+Alt+Esc</span> öffnet ihn sofort, auch wenn der PC gerade voll ausgelastet ist.</p>
+          <p>Halt die aufgeklappte Pille gedrückt und zieh sie nach unten, dann wächst sie zum Menü. Von dort startest du Programme, rechnest etwas aus, schreibst Notizen und suchst im Web. Der Browser hat Tabs und Favoriten und zeigt Videos im Vollbild.</p>
+          <p>Welche Karten vorne stehen, suchst du dir aus. Auf Wunsch liegen dort auch Musik, deine Termine und die Projekte, an denen du zuletzt gearbeitet hast.</p>
+          <p>Scrollst du auf der Startseite nach unten, kommt ein Task-Manager. <span class="kbd">Strg+Alt+Esc</span> öffnet ihn sofort, auch wenn der PC gerade voll ausgelastet ist.</p>
         </div>
-        <figure class="shot top"><img src="bilder/menue.webp" width="1240" height="665" alt="Großes Menü von Pebble: Suche, Browser, Notizen, Taskleiste und Musiksteuerung" loading="lazy"></figure>
+        <figure class="shot top"><img src="bilder/menue.webp" width="1240" height="735" alt="Großes Menü von Pebble: oben die Suche, darunter Browser, Notizen und Taskleiste, unten eine Reihe Knöpfe" loading="lazy"></figure>
       </article>
 
-      <article class="feat rev" id="taskleiste">
+      <article class="feat rev" id="widgets">
+        <div>
+          <h3>Widgets für den Desktop</h3>
+          <p>Leg dir Programme, Musik, Wetter, Termine, Notizen oder Aktien auf den Desktop. Ein Klick auf ein Programm startet es, und über das Widget von FL Studio öffnest du deine letzten Projekte.</p>
+          <p>Größe und Aussehen stellst du für jedes Widget einzeln ein. Für die Aktienkurse brauchst du einen eigenen kostenlosen Schlüssel von Twelve Data, Pebble führt dich beim Einrichten hin.</p>
+        </div>
+        <figure class="shot full"><img src="bilder/widgets.webp" width="1240" height="658" alt="Widgets auf dem Desktop: FL Studio mit den letzten Projekten, eine Aktie mit Kurve, Wetter, Programme, Termine, Musik und eine Notiz" loading="lazy"></figure>
+      </article>
+
+      <article class="feat" id="taskleiste">
         <div>
           <h3>Eigene Taskleiste und Startmenü</h3>
           <p>Pebble kann die Taskleiste von Windows ersetzen. Du nimmst eine von zwölf Vorlagen oder baust dir selbst eine, mit eigener Form, Farbe und Position. An den Symbolen siehst du ungelesene Nachrichten und laufende Downloads.</p>
@@ -674,6 +686,16 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
   <section class="sec" id="extras">
     <div class="wrap duo">
       <article>
+        <figure><img src="bilder/ideen.webp" width="1240" height="698" alt="Ideen-Recorder in der Pille mit vier Aufnahmen und ihrer Wellenform" loading="lazy"></figure>
+        <h3>Ideen-Recorder</h3>
+        <p>Summ eine Melodie ein, bevor du sie vergisst. <span class="kbd">Strg+Alt+I</span> startet und beendet die Aufnahme, danach ziehst du sie aus der Pille in FL Studio. Die Aufnahmen bleiben auf deinem PC.</p>
+      </article>
+      <article>
+        <figure><img src="bilder/fenster.webp" width="1240" height="698" alt="Drei gemerkte Fenster-Anordnungen in der Pille: Beat bauen, Zocken und Schneiden" loading="lazy"></figure>
+        <h3>Fenster an ihrem Platz</h3>
+        <p>Pebble merkt sich, welche Programme wo stehen, zum Beispiel zum Beatbauen oder Zocken. Später öffnet ein Klick sie wieder und stellt jedes Fenster dorthin zurück, auch auf dem zweiten Bildschirm.</p>
+      </article>
+      <article>
         <figure><img src="bilder/ruhebild.webp" width="1240" height="698" alt="Ruhebild mit großer Uhr, Song und nächstem Termin" loading="lazy"></figure>
         <h3>Ruhebild</h3>
         <p>Machst du eine Pause, zeigt dein zweiter Bildschirm eine große Uhr, das Cover des Songs und den nächsten Termin. Du stellst ein, nach wie vielen Minuten es kommt und ob es bis zum nächsten Klick bleibt.</p>
@@ -731,6 +753,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
           <div class="items">
           <div><h4>Datei-Ablage</h4><p>Dateien auf die Pille ziehen, dort liegen lassen und später woanders wieder herausziehen.</p></div>
           <div><h4>Werkzeuge</h4><p>Rechner, Aufgaben, Farbpipette und Sprachnotiz.</p></div>
+          <div><h4>Text aus Bild</h4><p><span class="kbd">Strg+Alt+T</span> drücken und einen Rahmen um den Text ziehen, schon ist er kopiert. Das geht auch bei Bildern und passiert nur auf deinem PC.</p></div>
           <div><h4>Zwischenablage-Verlauf</h4><p>Die letzten 20 kopierten Texte. Ein Tipp kopiert sie wieder. Sie liegen nur im Arbeitsspeicher, und Passwort-Manager sind ausgenommen.</p></div>
           <div><h4>Kopiert und Screenshots</h4><p>Ein kurzer Hinweis beim Kopieren und eine Vorschau bei Screenshots. Den kopierten Text zeigt der Hinweis nicht.</p></div>
           <div><h4>Downloads und Hinweise</h4><p>Downloads mit Menge und Tempo. Pebble zeigt auch, wenn Mikrofon oder Kamera an sind, das Internet weg ist, ein Update auf den Neustart wartet oder die Festplatte voll wird.</p></div>
@@ -744,7 +767,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
           <div class="items">
           <div><h4>Eigene Farbe</h4><p>Für Milchglas, Farbfläche, Bild und Kacheln: aus der Liste, per Regler oder mit der Pipette vom Bildschirm.</p></div>
           <div><h4>Rand als Anzeige</h4><p>Der Rand der Pille füllt sich, solange ein Timer oder Download läuft.</p></div>
-          <div><h4>Startseite einrichten</h4><p>Die Karten im großen Menü lassen sich verschieben, breiter machen und ausblenden.</p></div>
+          <div><h4>Startseite einrichten</h4><p>Die Karten im großen Menü lassen sich verschieben, breiter machen und ausblenden. Weitere holst du dir über „Anpassen“ dazu.</p></div>
           <div><h4>Designs teilen</h4><p>Leiste und Pille als Code weitergeben. Fremde Designs kannst du erst ansehen oder zehn Minuten testen.</p></div>
           <div><h4>Ein Gesicht</h4><p>In Ruhe blinzelt Pebble und schaut sich um. Nach Mitternacht wird es müde, und kitzeln lässt es sich auch.</p></div>
           <div><h4>Unsichtbar per Taste</h4><p>Mit einer Tastenkombination, zum Beispiel <span class="kbd">Strg+Alt+P</span>, verschwindet Pebble ganz und Klicks gehen durch.</p></div>
@@ -756,7 +779,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
         <details class="group">
           <summary><span>Daten und Technik</span></summary>
           <div class="items">
-          <div><h4>Was auf dem PC bleibt</h4><p>Mitteilungen und Termine verlassen deinen PC nicht. Wetter, Liedtexte und ein paar andere Funktionen brauchen das Internet, das steht genau in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div>
+          <div><h4>Was auf dem PC bleibt</h4><p>Mitteilungen und Termine verlassen deinen PC nicht. Wetter, Liedtexte, Aktienkurse und ein paar andere Funktionen brauchen das Internet, das steht genau in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div>
           <div><h4>Sparsam</h4><p>Im Ruhezustand braucht Pebble kaum Rechenzeit. Mit „Ressourcen sparen“ kommt es auch bei Musik und im Discord-Gespräch mit weniger aus.</p></div>
           <div><h4>Einstellungen mitnehmen</h4><p>Alles als Datei sichern und auf dem nächsten PC wieder laden. Passwörter bleiben auf dem alten PC.</p></div>
           <div><h4>Passt auf jeden Bildschirm</h4><p>Auf Laptops und HD-Bildschirmen werden die Formen etwas kleiner, die Schrift bleibt gut lesbar.</p></div>
@@ -781,7 +804,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
             <li><svg><use href="#i-tick"/></svg>Für immer: Pille mit Musik, Akku, Timer und Uhr</li>
             <li><svg><use href="#i-tick"/></svg>Für immer: per eigener Tastenkombination komplett unsichtbar</li>
             <li><svg><use href="#i-tick"/></svg>7 Tage: alle Funktionen testen</li>
-            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
+            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, Widgets, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Ideen-Recorder, Fenster-Anordnungen, Text aus Bild, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
           </ul>
           <div class="cta">
             <a class="btn btn-big btn-gratis" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe" data-download><svg><use href="#i-down"/></svg>Gratis laden</a>
