@@ -22,7 +22,7 @@
 
   // Grundfarben für hell: gleiche Namen wie in den Seiten (--bg, --surface, --fg … und auf der Musikseite --bg2, --card, --text)
   var css = 'html[data-theme="light"]{color-scheme:light;--bg:#f5f5f3;--bg2:#ffffff;--surface:#ffffff;--surface-2:#ececea;--tile:#efefec;--card:#ffffff;'
-    + '--line:rgba(0,0,0,.1);--line-2:rgba(0,0,0,.16);--fg:#161617;--text:#161617;--muted:#5d5d5a;--dim:#85857f}'
+    + '--line:rgba(0,0,0,.1);--line-2:rgba(0,0,0,.16);--fg:#161617;--text:#161617;--muted:#5d5d5a;--dim:#686864}'
     + '.nc-theme{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;margin:0 4px;border-radius:10px;border:1px solid var(--line);'
     + 'background:transparent;color:var(--muted,#9a9a97);cursor:pointer;transition:color .2s,border-color .2s}'
     + '.nc-theme:hover{color:var(--fg,var(--text,#ededeb));border-color:var(--line-2,rgba(127,127,127,.35))}'

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script src="/nc-theme.js"></script>
+<script src="/site-edit.js"></script>
+<script src="/nc-motion.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iTape für iPhone und PC</title>
+<meta name="description" content="Mit iTape lädst du deine eigenen Songs am PC hoch, hörst sie am iPhone und teilst sie mit einem Link. 20 Songs sind gratis.">
+<link rel="canonical" href="https://newxcall.github.io/itape-app/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://newxcall.github.io/itape-app/">
+<meta property="og:title" content="iTape für iPhone und PC">
+<meta property="og:description" content="Deine eigenen Songs hochladen, hören und mit einem Link teilen. 20 Songs sind gratis.">
+<meta property="og:image" content="https://newxcall.github.io/itape-app/bilder/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="iTape auf dem iPhone: Bibliothek und Player">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/nc-embed.js"></script>
+<!-- Vorstellung von iTape. Die App selbst liegt unter /itape/ (eigenes Projekt Coding\iTape, Bilder von dort mit Beispielsongs). -->
+<style>
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c; --surface: #141416; --surface-2: #1b1b1e; --line: rgba(255,255,255,.09);
+  --fg: #ededeb; --muted: #9a9a97; --dim: #8a8a86; --blue: #4aa3ff; --green: #30d158;
+  --body: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+.eyebrow { font-size: 15px; font-weight: 500; color: var(--muted); }
+
+.nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; text-decoration: none; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+.nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--fg); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 14px 24px; font: 600 16px var(--body); text-decoration: none; background: var(--fg); color: #000; }
+.btn-small { padding: 7px 14px; font-size: 13px; }
+.btn-ghost { background: transparent; color: var(--fg); border: 1px solid rgba(255,255,255,.18); }
+.btn-ghost:hover { border-color: rgba(255,255,255,.4); }
+
+.hero { padding: 72px 0 40px; text-align: center; }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 700; line-height: 1.04; margin-top: 12px; }
+.hero .lead { max-width: 620px; margin: 20px auto 0; font-size: clamp(17px, 2vw, 21px); color: var(--muted); }
+.hero .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.hero .meta { margin-top: 14px; font-size: 14px; color: var(--dim); }
+.hero .desk { margin: 48px 0 0; }
+.hero .desk img { display: block; width: 100%; height: auto; border-radius: 16px; }
+
+.sec { padding: 88px 0 0; }
+.sec > .wrap > h2 { font-size: clamp(30px, 4.6vw, 50px); font-weight: 700; line-height: 1.08; }
+.sec .lead2 { color: var(--muted); max-width: 640px; margin-top: 14px; }
+.feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: center; margin-top: 56px; }
+.feat.rev { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+.feat.rev .shot { order: -1; }
+.feat h3 { font-size: clamp(25px, 3vw, 34px); line-height: 1.15; }
+.feat p { color: var(--muted); margin-top: 14px; max-width: 54ch; }
+.shot { margin: 0; height: 470px; border-radius: 16px; overflow: hidden; background: linear-gradient(165deg, #8f7f86, #4c434c); }
+.shot img { display: block; width: 280px; height: auto; margin: -96px auto 0; border: 6px solid #0b0b0c; border-radius: 38px; }
+.shot.low img { margin-top: -166px; }
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 40px; margin-top: 64px; padding-top: 36px; border-top: 1px solid var(--line); }
+.list h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.list p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 34px 0 0; border-top: 1px solid var(--line); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s) "."; color: var(--muted); font-weight: 600; }
+.steps b { font-weight: 600; }
+.steps p { color: var(--muted); font-size: 16px; margin-top: 3px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.plan h3 { font-size: 18px; color: var(--muted); font-weight: 600; }
+.plan .amount { font-size: 40px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
+.plan .amount small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.plan p { color: var(--muted); font-size: 16px; }
+.plan .btn { margin-top: 16px; }
+
+footer { margin-top: 110px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { color: var(--fg); }
+
+@media (max-width: 860px) {
+  .feat, .feat.rev { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .feat.rev .shot { order: 0; }
+  .shot { height: 440px; }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .sec { padding-top: 64px; }
+}
+@media (max-width: 560px) {
+  .nav-links { display: none; } .nav .btn-small { margin-left: auto; }
+  .hero { padding: 44px 0 16px; } .hero .desk { margin-top: 34px; }
+  .list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+html[data-theme="light"] .btn:not(.btn-ghost) { color: #fff; }
+html[data-theme="light"] .btn-ghost { border-color: rgba(0,0,0,.18); }
+html[data-theme="light"] .btn-ghost:hover { border-color: rgba(0,0,0,.45); }
+.nc-embed .sec:first-of-type { padding-top: 40px; }
+</style>
+<style>.all-apps{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.all-apps:hover{color:var(--fg)}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Hauptmenü">
+  <div class="wrap">
+    <a class="all-apps" href="../#apps" title="Alle Programme">‹ Alle</a>
+    <a class="brand" href="#top"><img src="icon.png" alt="">iTape</a>
+    <div class="nav-links">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#so">So geht's</a>
+      <a href="#preis">Preis</a>
+    </div>
+    <a class="btn btn-small" href="../itape/">Öffnen</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Für iPhone und PC</p>
+      <h1>Deine eigenen Songs, überall dabei</h1>
+      <p class="lead">Am PC lädst du einen Song hoch, am iPhone hörst du ihn. Wer deinen Link bekommt, kann ohne Konto zuhören und dir Kommentare schreiben.</p>
+      <div class="ctas">
+        <a class="btn" href="../itape/">iTape öffnen</a>
+        <a class="btn btn-ghost" href="#funktionen">Funktionen ansehen</a>
+      </div>
+      <p class="meta">20 Songs gratis, läuft im Browser</p>
+      <figure class="desk"><img src="bilder/pc.webp" width="1440" height="900" alt="iTape am PC und auf dem iPhone"></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="funktionen">
+    <div class="wrap">
+      <h2>Für Songs, die noch nicht fertig sind</h2>
+      <p class="lead2">iTape ist für Leute gedacht, die selbst Musik machen und Zwischenstände hören, vergleichen und herumschicken.</p>
+
+      <article class="feat">
+        <div>
+          <h3>Versionen und Kommentare</h3>
+          <p>Eine neue Version lädst du zum selben Song hoch, die alten bleiben erhalten. Beim Umschalten läuft der Song an derselben Stelle weiter, so hörst du den Unterschied sofort.</p>
+          <p>Kommentare hängen an einer Stelle im Song und erscheinen dort beim Abspielen. Was erledigt ist, hakst du ab.</p>
+        </div>
+        <figure class="shot low"><img src="bilder/song.webp" width="640" height="1385" alt="Songseite in iTape mit Wellenform und Kommentaren" loading="lazy"></figure>
+      </article>
+
+      <article class="feat rev">
+        <div>
+          <h3>Der Player</h3>
+          <p>Du kannst eine Stelle immer wieder abspielen lassen, das Tempo ändern, ohne dass sich die Tonhöhe verschiebt, und den Songtext mitlaufen lassen.</p>
+          <p>Die Hörkurve zeigt dir, an welcher Stelle Leute abspringen und welche sie mehrmals hören.</p>
+        </div>
+        <figure class="shot"><img src="bilder/player.webp" width="640" height="1385" alt="Player in iTape mit Cover, Wellenform, A-B-Schleife und Tempo" loading="lazy"></figure>
+      </article>
+
+      <div class="list">
+        <div><h3>Mit einem Link teilen</h3><p>Du kannst ein Passwort setzen, den Download erlauben, nur einen Ausschnitt verschicken oder den Song erst ab einem Termin freigeben.</p></div>
+        <div><h3>Abstimmen lassen</h3><p>Andere entscheiden, welche von zwei Versionen besser ist.</p></div>
+        <div><h3>Party</h3><p>Alle hören gleichzeitig denselben Song. Eingeladen wird mit Link oder QR-Code, deine Gäste brauchen kein Konto.</p></div>
+        <div><h3>Offline hören</h3><p>Lieblingssongs speichert iTape von selbst auf dem Gerät, ganze Playlists auf Wunsch.</p></div>
+        <div><h3>Bounce-Ordner am PC</h3><p>Was du aus deinem Musikprogramm in diesen Ordner exportierst, landet von selbst in iTape.</p></div>
+        <div><h3>Discover</h3><p>Fertige Songs kannst du für alle veröffentlichen, mit eigenem Profil.</p></div>
+        <div><h3>Tonart und Tempo</h3><p>Erkennt iTape beim Hochladen und zeigt beides auf der Songseite.</p></div>
+        <div><h3>Viele Formate</h3><p>MP3, WAV, FLAC, OGG, Opus, M4A, AAC und AIFF, auf Wunsch ohne Qualitätsverlust gespeichert.</p></div>
+        <div><h3>Zusammen mit Pebble</h3><p><a href="../pebble/">Pebble</a> zeigt den Songtext am PC und mischt auf Wunsch iTape-Songs zwischen deine Musik aus Spotify.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="so">
+    <div class="wrap">
+      <h2>So geht's</h2>
+      <ol class="steps">
+        <li><div><b>iTape öffnen</b><p>Am iPhone oder am PC im Browser. Du kannst gleich loslegen, die Songs liegen dann nur auf diesem Gerät. Mit einem kostenlosen Konto hast du sie auf allen Geräten und kannst sie teilen.</p></div></li>
+        <li><div><b>Songs hochladen</b><p>Oben auf das Plus tippen und die Dateien auswählen. Es gehen auch mehrere auf einmal.</p></div></li>
+        <li><div><b>Auf den Home-Bildschirm legen</b><p>In Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“ tippen. iTape startet danach wie eine App. Am PC installierst du es über den <a href="../#launcher">Newcall Launcher</a>.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="preis">
+    <div class="wrap">
+      <h2>Preis</h2>
+      <div class="plans">
+        <article class="plan">
+          <h3>Jetzt</h3>
+          <div class="amount">Gratis</div>
+          <p>20 Songs, mit oder ohne Konto.</p>
+          <a class="btn" href="../itape/">iTape öffnen</a>
+        </article>
+        <article class="plan">
+          <h3>Kommt später</h3>
+          <div class="amount">3,99 € <small>im Monat</small></div>
+          <p>Platz für 100 Songs. Das Abo gibt es noch nicht zu kaufen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 iTape · Newcall Apps</span>
+    <nav aria-label="Rechtliches"><a href="../#apps">Alle Programme</a><a href="../#unterstuetzen">Unterstützen</a><a href="../itape/impressum.html">Impressum</a><a href="../itape/datenschutz.html">Datenschutz</a><a href="../itape/agb.html">AGB</a></nav>
+  </div>
+</footer>
+</body>
+</html>

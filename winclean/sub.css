@@ -4,7 +4,7 @@
 :root {
   color-scheme: dark;
   --bg: #0b0b0c; --surface: #141416; --surface-2: #1b1b1e; --line: rgba(255, 255, 255, 0.09);
-  --fg: #ededeb; --muted: #9a9a97; --dim: #6f6f6c; --blue: #0a84ff; --mint: #3ecf8e; --sky: #64d2ff; --red: #ff453a;
+  --fg: #ededeb; --muted: #9a9a97; --dim: #8a8a86; --blue: #0a84ff; --mint: #3ecf8e; --sky: #64d2ff; --red: #ff453a;
   --display: "Geist", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --body: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --mono: "Geist Mono", "Cascadia Mono", Consolas, monospace;
@@ -54,5 +54,5 @@ footer a:hover { color: var(--fg); }
 /* Hell (Schalter oben im Menü, siehe /nc-theme.js) */
 html[data-theme="light"] .btn { color: #fff; }
 html[data-theme="light"] .btn:hover { background: #3a3a3c; }
-html[data-theme="light"] .btn-go { background: #23a86b; color: #fff; }
-html[data-theme="light"] .btn-go:hover { background: #1e955f; }
+html[data-theme="light"] .btn-go { background: #177a4d; color: #fff; }
+html[data-theme="light"] .btn-go:hover { background: #12663f; }

@@ -42,9 +42,9 @@ h1 { margin: 14px 0 4px; font-size: 28px; font-weight: 650; letter-spacing: -0.0
 .link .ic svg.line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .link small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .link .arr { margin-left: auto; color: var(--muted); }
-.link.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
-.link.hot:hover { background: #ff6680; border-color: #ff6680; }
-.link.hot small, .link.hot .arr { color: rgba(255,255,255,.85); }
+.link.hot { background: #d81f45; border-color: #d81f45; color: #fff; }
+.link.hot:hover { background: #bd1839; border-color: #bd1839; }
+.link.hot small, .link.hot .arr { color: #fff; }
 .link.hot .ic { background: rgba(0,0,0,.14); color: #fff; }
 .live { width: 7px; height: 7px; border-radius: 50%; background: #fff; display: inline-block; margin-right: 7px; vertical-align: middle; }
 .label { margin: 22px 2px 2px; font-size: 14px; font-weight: 500; color: var(--muted); }
@@ -92,12 +92,12 @@ h1 { margin: 14px 0 4px; font-size: 28px; font-weight: 650; letter-spacing: -0.0
 .tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 168px; padding: 18px;
   border-radius: 14px; background: var(--card); border: 1px solid var(--line); transition: border-color .2s; }
 .tile:hover { border-color: rgba(255,255,255,.26); }
-.tile .mark { margin-bottom: auto; }
+.tile .mark { margin-bottom: auto; padding-bottom: 12px; box-sizing: content-box; }
 .tile .bars { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
 .tile .bars i { width: 6px; border-radius: 2px; background: var(--accent); }
 .tile .bars i:nth-child(1) { height: 40%; } .tile .bars i:nth-child(2) { height: 85%; } .tile .bars i:nth-child(3) { height: 60%; } .tile .bars i:nth-child(4) { height: 100%; } .tile .bars i:nth-child(5) { height: 50%; }
-.tile .imgs { display: flex; gap: 6px; }
-.tile .imgs img { width: 34px; height: 34px; border-radius: 9px; }
+.tile .imgs { display: flex; gap: 5px; align-items: center; height: 34px; }
+.tile .imgs img { width: 29px; height: 29px; border-radius: 8px; }
 .tile b { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
 .tile span { font-size: 13px; color: var(--muted); }
 .tile .go { color: var(--fg); font-weight: 600; margin-top: 6px; }
@@ -109,6 +109,7 @@ footer a:hover { color: var(--fg); }
 /* Hell (Schalter oben rechts, siehe /nc-theme.js) */
 html[data-theme="light"] .link:hover, html[data-theme="light"] .tile:hover { border-color: rgba(0,0,0,.24); }
 html[data-theme="light"] .socials a:hover, html[data-theme="light"] .tracks button:hover { background: rgba(0,0,0,.05); }
+html[data-theme="light"] { --accent: #d81f45; }
 html[data-theme="light"] .link .ic { background: rgba(0,0,0,.05); }
 html[data-theme="light"] .player input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(var(--accent), var(--accent)) 0 / var(--p, 0%) 100% no-repeat, rgba(0,0,0,.14); }
 html[data-theme="light"] .player input[type=range]::-moz-range-track { background: linear-gradient(var(--accent), var(--accent)) 0 / var(--p, 0%) 100% no-repeat, rgba(0,0,0,.14); }
@@ -141,11 +142,11 @@ html[data-theme="light"] .ctrl button.play:hover { background: #333; color: #fff
   <div class="big">
     <a class="tile music" href="musik/">
       <span class="mark bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <b>Musik</b><span>Songs hören & Mixing, Mastering buchen</span><span class="go">Öffnen →</span>
+      <b>Musik</b><span>Songs hören, Mixing und Mastering</span><span class="go">Öffnen →</span>
     </a>
     <a class="tile apps" href="./#apps">
-      <span class="mark imgs" aria-hidden="true"><img src="winclean/icon.png" alt=""><img src="pebble/icon.png" alt=""><img src="idock-app/icon.png" alt=""></span>
-      <b>Newcall Apps</b><span>WinClean, Pebble, iDock – gratis</span><span class="go">Öffnen →</span>
+      <span class="mark imgs" aria-hidden="true"><img src="winclean/icon.png" alt=""><img src="pebble/icon.png" alt=""><img src="idock-app/icon.png" alt=""><img src="itape/icon-180.png" alt=""></span>
+      <b>Newcall Apps</b><span>WinClean, Pebble, iDock und iTape, alle gratis</span><span class="go">Öffnen →</span>
     </a>
   </div>
 
@@ -188,7 +189,7 @@ html[data-theme="light"] .ctrl button.play:hover { background: #333; color: #fff
       <span class="ic" style="color:#e1306c"><svg><use href="#ig"/></svg></span>
       <span>Kommissionen & Anfragen<small>Schreib mir auf Instagram</small></span><span class="arr">→</span></a>
     <a class="link" href="musik/#leistungen">
-      <span class="ic"><svg class="line" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 15h4M10 8h4M17 13h4"/></svg></span><span>Producing, Mixing & Mastering buchen<small>Direkt online bezahlen</small></span><span class="arr">→</span></a>
+      <span class="ic"><svg class="line" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 15h4M10 8h4M17 13h4"/></svg></span><span>Producing, Mixing & Mastering<small>Leistungen und Preise ansehen</small></span><span class="arr">→</span></a>
 
     <p class="label">Mehr</p>
     <a class="link" href="musik/#newsletter">

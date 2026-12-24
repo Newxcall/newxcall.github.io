@@ -3,7 +3,7 @@
 :root {
   color-scheme: dark;
   --bg: #0b0b0c; --surface: #141416; --surface-2: #1b1b1e; --line: rgba(255, 255, 255, 0.09); --line-2: rgba(255, 255, 255, 0.14);
-  --fg: #ededeb; --muted: #9a9a97; --dim: #6f6f6c; --blue: #0a84ff; --mint: #3ecf8e; --sky: #64d2ff; --red: #ff6b61; --gold: #ffd60a;
+  --fg: #ededeb; --muted: #9a9a97; --dim: #8a8a86; --blue: #0a84ff; --mint: #3ecf8e; --sky: #64d2ff; --red: #ff6b61; --gold: #ffd60a;
   --display: "Geist", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --body: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 }

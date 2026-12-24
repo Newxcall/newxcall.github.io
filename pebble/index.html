@@ -8,7 +8,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pebble für Windows</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Pebble: die Pille oben auf deinem Windows-Bildschirm. Musik, Lautstärke, Mitteilungen, Timer und dein OBS-Stream auf einen Blick.">
+<meta name="description" content="Pebble zeigt Musik, Mitteilungen, Timer und deinen Stream in einer Pille oben am Windows-Bildschirm. Dazu ein großes Menü, eine eigene Taskleiste und fertige Looks.">
+<link rel="canonical" href="https://newxcall.github.io/pebble/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://newxcall.github.io/pebble/">
+<meta property="og:title" content="Pebble für Windows">
+<meta property="og:description" content="Musik, Mitteilungen, Timer und dein Stream in einer Pille oben am Bildschirm. Gratis laden.">
+<meta property="og:image" content="https://newxcall.github.io/pebble/bilder/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das große Menü von Pebble mit Browser, Notizen, Taskleiste und Musik">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Layout: schwarze Buehne wie eine Produktseite – jede Sektion zeigt die Pille in einem Zustand, die Pille ist der Held. */
 @font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -55,8 +67,6 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-
 p { margin: 0; }
 .eyebrow { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .grad-warm { background: linear-gradient(90deg, var(--pink), var(--peach)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.grad-cool { background: linear-gradient(90deg, var(--sky), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.grad-live { background: linear-gradient(90deg, var(--red), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Navigation */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(5, 5, 7, 0.72); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); border-bottom: 1px solid var(--line); }
@@ -182,64 +192,12 @@ section { position: relative; }
 .sec-head p { font-size: clamp(17px, 2vw, 21px); color: var(--muted); }
 
 /* So funktioniert's: drei Groessen */
-.sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.size { background: var(--surface); border-radius: 28px; padding: 28px; display: grid; gap: 18px; align-content: start; border: 1px solid var(--line); }
-.size .demo { height: 150px; border-radius: 18px; background: radial-gradient(80% 90% at 50% 0%, rgba(10,132,255,.16), transparent 70%), var(--surface-2); position: relative; overflow: hidden; }
-.size .mini { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: var(--pill); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); display: flex; align-items: center; }
-.size h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-.size p { color: var(--muted); font-size: 16px; }
-.size .tag { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 
 /* Bento */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-.tile { background: var(--surface); border-radius: 30px; padding: 32px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; overflow: hidden; position: relative; min-width: 0; }
-.tile h3 { font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
-.tile p { color: var(--muted); font-size: 16px; max-width: 46ch; }
-.tile .vis { margin-top: auto; padding-top: 18px; }
-.t-music { grid-column: span 4; background: radial-gradient(70% 90% at 80% 100%, rgba(255,94,138,.22), transparent 70%), var(--surface); }
-.t-vol { grid-column: span 2; }
-.t-note { grid-column: span 3; }
-.t-timer { grid-column: span 3; }
-.t-cal { grid-column: span 2; }
-.t-live { grid-column: span 2; }
-.t-split { grid-column: span 2; }
 
-.card-pill { background: var(--pill); border-radius: 34px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.4); }
-.t-music .card-pill { max-width: 440px; padding: 22px 26px; }
-.mix { display: grid; gap: 12px; }
-.mix-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 34px; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
-.mix-row .ic { width: 28px; height: 28px; border-radius: 8px; }
-.mix-row .tr { height: 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; }
-.mix-row .tr i { display: block; height: 100%; border-radius: 3px; background: var(--fg); }
-.mix-row .num { font-size: 12px; color: var(--dim); text-align: right; }
-.notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.note { min-width: 0; display: flex; gap: 12px; align-items: center; background: var(--surface-2); border-radius: 18px; padding: 12px 14px; border: 1px solid var(--line); }
-.note .app-icon { width: 36px; height: 36px; border-radius: 10px; }
-.note .t { min-width: 0; flex: 1; }
-.note small { display: block; font: 600 10.5px var(--mono); letter-spacing: .06em; color: var(--dim); }
-.note b { font-size: 14px; font-weight: 600; }
-.note p { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.timer-vis { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
-.ring { width: 120px; height: 120px; flex: none; }
-.ring circle { fill: none; stroke-width: 9; }
-.ring .bg { stroke: rgba(255,159,10,.2); }
-.ring .fg { stroke: var(--orange); stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; stroke-dasharray: 314; stroke-dashoffset: 94; }
-.ring text { fill: var(--orange); font: 600 22px var(--mono); }
-.seg { display: inline-flex; background: var(--surface-2); border-radius: 12px; padding: 3px; border: 1px solid var(--line); }
-.seg span { padding: 6px 12px; border-radius: 9px; font-size: 13px; color: var(--muted); }
-.seg span.on { background: var(--tile); color: var(--fg); }
-.cal { background: var(--surface-2); border-radius: 18px; padding: 14px 16px; border: 1px solid var(--line); display: grid; gap: 10px; }
-.cal-row { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.cal-row svg { width: 18px; height: 18px; flex: none; }
-.cal-row .when { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--dim); }
-.live-vis { display: grid; gap: 10px; }
 .mini-pill { display: flex; align-items: center; justify-content: space-between; height: 40px; border-radius: 20px; padding: 0 16px; background: var(--pill); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font-size: 14px; }
 .mini-pill .num { font-size: 13px; }
-.dotrow { display: flex; gap: 8px; align-items: center; }
 .dot { width: 9px; height: 9px; border-radius: 50%; }
-.split-vis { display: flex; align-items: center; gap: 8px; }
-.split-vis .mini-pill { flex: 1; min-width: 0; }
-.bubble { width: 40px; height: 40px; border-radius: 50%; background: var(--pill); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); display: grid; place-items: center; flex: none; }
 
 /* ---------- Stream */
 .stream { overflow: hidden; }
@@ -271,17 +229,12 @@ section { position: relative; }
 .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .scene { height: 42px; border-radius: 14px; background: var(--tile); color: var(--fg); border: 0; text-align: left; padding: 0 14px; font: 400 14.5px var(--body); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .25s, transform .15s; }
 .scene:active { transform: scale(.97); }
-.scene.on { background: var(--blue); font-weight: 600; }
+.scene.on { background: #0963ca; font-weight: 600; }
 .deck.is-live .scene.on { background: var(--red); }
 .deck-pill { transition: opacity .3s; }
 .deck-hint { font-size: 13px; color: var(--dim); text-align: center; }
 
 /* ---------- Details */
-.details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
-.detail { background: var(--surface); padding: 28px 26px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.detail svg { width: 26px; height: 26px; color: var(--fg); margin-bottom: 6px; }
-.detail h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-.detail p { font-size: 15px; color: var(--muted); }
 .kbd { font: 600 12px var(--mono); padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--fg); white-space: nowrap; }
 
 /* ---------- Download */
@@ -326,19 +279,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 /* ---------- Schmal */
 @media (max-width: 900px) {
-  .sizes { grid-template-columns: minmax(0, 1fr); }
-  .bento { grid-template-columns: minmax(0, 1fr); }
-  .bento .tile { grid-column: auto; }
   .stream-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .install { grid-template-columns: minmax(0, 1fr); }
   .sec { padding-block: 88px; }
 }
 @media (max-width: 560px) {
   .nav-links { display: none; }
   .nav .btn-small { margin-left: auto; }
-  .details { grid-template-columns: minmax(0, 1fr); }
-  .tile { padding: 24px; border-radius: 24px; }
   .hero { padding-block: 48px 24px; }
   .chip { padding: 8px 12px; font-size: 13px; }
 }
@@ -360,7 +307,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <style id="nc-calm">
 /* Schlichter Look (wie alle Newcall-Seiten): keine Leuchtflächen, keine Farbverlauf-Schrift, ruhige Beschriftungen.
    Das nachgebaute App-Fenster bleibt unverändert. */
-:root { --bg: #0b0b0c; --surface: #141416; --surface-2: #1b1b1e; --line: rgba(255,255,255,.09); --fg: #ededeb; --muted: #9a9a97; --dim: #6f6f6c; }
+:root { --bg: #0b0b0c; --surface: #141416; --surface-2: #1b1b1e; --line: rgba(255,255,255,.09); --fg: #ededeb; --muted: #9a9a97; --dim: #8a8a86; }
 .glow { display: none !important; }
 h1, h2 { letter-spacing: -0.025em !important; font-weight: 650 !important; }
 .eyebrow, .hero .meta, .tile .k, .steps li::before, .install li::before, .plan .badge, .card .tag {
@@ -376,7 +323,6 @@ body::before { background: var(--bg) !important; }
 .t-clean, .t-ai, .t-move, .t-music, .plan.pro, .plan.free { background: var(--surface) !important; }
 .tile, .plan { border-radius: 16px !important; }
 .plan .badge { border-radius: 6px !important; }
-.phone { box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06) !important; }
 .bezel { box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06) !important; }
 </style>
 <script src="/nc-embed.js"></script>
@@ -384,18 +330,18 @@ body::before { background: var(--bg) !important; }
 /* Hell (Schalter oben im Menü, siehe /nc-theme.js). Nachgebaute App-Fenster, Pillen und Handys bleiben dunkel. */
 html[data-theme="light"] .btn-small, html[data-theme="light"] .btn-big, html[data-theme="light"] .chip[aria-pressed="true"] { color: #fff; }
 html[data-theme="light"] .btn-big:hover, html[data-theme="light"] .btn-small:hover { background: #3a3a3c; }
-html[data-theme="light"] { --green: #1f9e45; --mint: #12875a; --sky: #1281b3; --blue: #0a6fdc; }
+html[data-theme="light"] { --green: #177a35; --mint: #0f7049; --sky: #0e6c97; --blue: #0863c6; }
 html[data-theme="light"] .btn-gratis { background: var(--green); color: #fff; }
 html[data-theme="light"] .plan.pro .btn-go { border-color: rgba(0,0,0,.18); }
 html[data-theme="light"] .phone, html[data-theme="light"] .bezel { box-shadow: 0 30px 70px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.08) !important; }
 html[data-theme="light"] :is(.bezel, .phone, .deck, .card-pill, .mini-pill, .pill, .size .mini, .dark-ui) {
   color-scheme: dark; --green: #30d158; --mint: #63e6be; --sky: #64d2ff; --blue: #0a84ff; --bg: #0b0b0c; --surface: #141416; --surface-2: #1b1b1e; --tile: #212226; --line: rgba(255,255,255,.09);
-  --fg: #ededeb; --muted: #9a9a97; --dim: #6f6f6c; }
+  --fg: #ededeb; --muted: #9a9a97; --dim: #8a8a86; }
 html[data-theme="light"] :is(.bezel, .phone, .deck, .card-pill, .mini-pill, .pill, .size .mini, .dark-ui) { color: var(--fg); }
 html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .badge { color: var(--green); }
 </style>
 <style id="nc-designs">
-/* Designs und Formen: echte Aufnahmen aus Pebble (Bildtests shapes/shapecolor/picture/winter), umschaltbar */
+/* Designs, Menü, Taskleiste …: Aufnahmen aus Pebble (Bildtests), in der Karte „Taskleiste“ mit neutralem Hintergrund */
 .designs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; align-items: start; }
 .shape-list { display: grid; gap: 4px; }
 .shape-list button { display: grid; gap: 2px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid transparent; background: transparent;
@@ -416,16 +362,52 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 .season-row figure { margin: 0; }
 .season-row img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: top center; border-radius: 12px; background: #3b3d46; }
 .season-row figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.design-facts { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.design-facts div { background: var(--surface); padding: 24px; }
-.design-facts h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-.design-facts p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.look-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.look-row figure { margin: 0; }
+.look-row img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.look-row figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+/* Große Funktionen: Text neben echter Aufnahme */
+.feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 52px; align-items: center; }
+.feat + .feat { margin-top: 96px; }
+.feat.rev > div { order: 2; }
+.feat h3 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.12; }
+.feat p, .duo p { color: var(--muted); margin-top: 14px; max-width: 54ch; }
+.shot { margin: 0; border-radius: 16px; background: linear-gradient(165deg, #75868f, #46525b); padding: 28px; }
+.shot.top { padding-top: 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.bars { margin: 40px 0 0; }
+.bars img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
+.duo figure { margin: 0 0 22px; }
+.duo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+.duo h3 { font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
+.duo p { margin-top: 8px; }
+/* Aufklappbare Liste */
+.groups { border-top: 1px solid var(--line); }
+.group { border-bottom: 1px solid var(--line); }
+.group summary, .fold summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.group summary::-webkit-details-marker, .fold summary::-webkit-details-marker { display: none; }
+.group summary { padding: 20px 2px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+.group summary::after, .fold summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; transition: transform .2s; }
+.group[open] summary::after, .fold[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.group .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; padding: 6px 2px 32px; }
+.group h4 { margin: 0; font-size: 16px; font-weight: 600; }
+.group .items p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.fold summary { font-weight: 600; justify-content: flex-start; }
+.fold .steps { margin-top: 18px; }
+@media (max-width: 900px) {
+  .feat, .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .feat.rev > div { order: 0; }
+  .feat + .feat { margin-top: 64px; }
+  .duo { gap: 52px; }
+  .group .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .sec { padding-block: 60px; } .sec-head { margin-bottom: 40px; } .shot { padding: 14px; } .group .items { grid-template-columns: minmax(0, 1fr); gap: 18px; } .group summary { font-size: 18px; } }
 @media (max-width: 900px) {
   .designs, .seasons { grid-template-columns: minmax(0, 1fr); }
   .shape-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .shape-list button { padding: 8px 14px; white-space: nowrap; }
   .shape-list button span { display: none; }
-  .design-facts { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) { .shape-stage { min-height: 0; padding-bottom: 12px; } .season-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
@@ -476,11 +458,10 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
     <a class="all-apps" href="../#apps" title="Alle Programme">‹ Alle</a>
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Pebble</a>
     <div class="nav-links">
-      <a href="#so">So geht's</a>
-      <a href="#designs">Designs</a>
       <a href="#funktionen">Funktionen</a>
+      <a href="#designs">Designs</a>
       <a href="#stream">Stream</a>
-      <a href="#details">Details</a>
+      <a href="#details">Alles im Überblick</a>
       <a href="#preis">Preis</a>
     </div>
     <a class="btn btn-small" href="#laden">Gratis laden</a>
@@ -494,7 +475,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
     <div class="wrap">
       <p class="eyebrow">Pebble für Windows</p>
       <h1 style="margin-top:14px">Alles Wichtige<br>in einer <span class="grad-warm">Pille.</span></h1>
-      <p class="lead">Pebble sitzt oben auf deinem Bildschirm und zeigt, was gerade passiert: Musik samt Songtext, Lautstärke, Nachrichten, Termine, Timer und deinen Stream. Mit einem Klick klappt sie auf.</p>
+      <p class="lead">Pebble sitzt oben auf deinem Bildschirm und zeigt, was gerade passiert: Musik samt Songtext, Lautstärke, Nachrichten, Termine, Timer und deinen Stream. Mit einem Klick klappt sie auf. Ziehst du sie nach unten, wird daraus ein großes Menü.</p>
       <div class="ctas">
         <a class="btn btn-big btn-gratis" href="#laden" data-download><svg><use href="#i-down"/></svg>Gratis für Windows laden</a>
         <a class="btn-link" href="#funktionen">Funktionen ansehen ›</a>
@@ -562,38 +543,34 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
     </div>
   </header>
 
-  <!-- ================= SO GEHT'S ================= -->
-  <section class="sec" id="so">
+  <!-- ================= FUNKTIONEN ================= -->
+  <section class="sec" id="funktionen">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">So funktioniert's</p>
-        <h2>Klein, wenn nichts los ist. <span class="grad-cool">Groß, wenn du sie brauchst.</span></h2>
-        <p>Die Pille passt ihre Form an das an, was gerade passiert, und wechselt dabei weich zwischen den Größen.</p>
+        <p class="eyebrow">Funktionen</p>
+        <h2>Was Pebble alles kann</h2>
+        <p>Sieben Tage lang kannst du alles testen. Danach bleiben Musik, Akku, Timer und Uhr gratis, der Rest gehört zum Abo.</p>
       </div>
-      <div class="sizes">
-        <article class="size">
-          <div class="demo"><div class="mini" style="width:108px;height:32px;border-radius:16px;justify-content:center;gap:10px"><span class="eye" style="width:5px;height:8px"></span><span class="eye" style="width:5px;height:8px"></span></div></div>
-          <span class="tag">Ruhe</span>
-          <h3>Unauffällig</h3>
-          <p>Ein kleines schwarzes Oval mit Gesicht, das ab und zu blinzelt und sich umschaut.</p>
-        </article>
-        <article class="size">
-          <div class="demo"><div class="mini" style="width:220px;height:36px;border-radius:18px;justify-content:space-between;padding:0 14px"><span class="rec" style="width:10px;height:10px"></span><span class="num" style="color:var(--red);font-size:13px">LIVE 0:42</span></div></div>
-          <span class="tag">Aktivität</span>
-          <h3>Wächst mit</h3>
-          <p>Läuft Musik, ein Timer, ein Download oder dein Stream, wird sie breiter und zeigt das Wichtigste.</p>
-        </article>
-        <article class="size">
-          <div class="demo"><div class="mini" style="width:250px;height:118px;border-radius:30px;flex-direction:column;align-items:stretch;padding:16px 18px;gap:12px">
-            <div style="display:flex;gap:10px;align-items:center"><div class="cover" style="width:38px;height:38px;border-radius:10px"></div><div style="text-align:left;line-height:1.2"><b style="font-size:13px">Nachtfahrt</b><br><span style="font-size:12px;color:var(--muted)">Lumen Bay</span></div></div>
-            <div class="m-prog" style="margin:0"><div class="bar"><i></i></div></div>
-            <div class="m-ctrl" style="margin:0;gap:26px"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M11 6v12L3 12zM20 6v12l-8-6z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M13 6v12l8-6zM4 6v12l8-6z"/></svg></div>
-          </div></div>
-          <span class="tag">Klick</span>
-          <h3>Öffnet sich</h3>
-          <p>Klickst du darauf oder fährst mit der Maus darüber, steuerst du alles direkt in der Pille und musst kein Fenster wechseln.</p>
-        </article>
-      </div>
+
+      <article class="feat" id="menue">
+        <div>
+          <h3>Großes Menü</h3>
+          <p>Halt die aufgeklappte Pille gedrückt und zieh sie nach unten, dann wächst sie zum Menü. Dort startest du Programme, rechnest etwas aus, schreibst Notizen und suchst im Web. Der Browser hat Tabs und Favoriten und zeigt Videos im Vollbild.</p>
+          <p>Wenn du auf der Startseite nach unten scrollst, kommt ein Task-Manager. <span class="kbd">Strg+Alt+Esc</span> öffnet ihn sofort, auch wenn der PC gerade voll ausgelastet ist.</p>
+        </div>
+        <figure class="shot top"><img src="bilder/menue.webp" width="1240" height="665" alt="Großes Menü von Pebble: Suche, Browser, Notizen, Taskleiste und Musiksteuerung" loading="lazy"></figure>
+      </article>
+
+      <article class="feat rev" id="taskleiste">
+        <div>
+          <h3>Eigene Taskleiste und Startmenü</h3>
+          <p>Pebble kann die Taskleiste von Windows ersetzen. Du nimmst eine von zwölf Vorlagen oder baust dir selbst eine, mit eigener Form, Farbe und Position. An den Symbolen siehst du ungelesene Nachrichten und laufende Downloads.</p>
+          <p>Das Startmenü zeigt deine Favoriten und die zuletzt benutzten Dateien. Die Suche findet Programme, Dateien und Einstellungen, und auf Wunsch öffnet es sich mit der Windows-Taste.</p>
+        </div>
+        <figure class="shot"><img src="bilder/startmenue.webp" width="900" height="754" alt="Startmenü von Pebble mit Favoriten und zuletzt benutzten Dateien" loading="lazy"></figure>
+      </article>
+      <figure class="bars"><picture><source media="(max-width: 700px)" srcset="bilder/taskleiste_schmal.webp" width="442" height="402"><img src="bilder/taskleiste.webp" width="1304" height="418" alt="Sechs Vorlagen für die Taskleiste: klassisch, schwebend, als Inseln, in Salbeigrün, in Abendrot und in Neon" loading="lazy"></picture></figure>
+      <p class="stage-note">Aufnahmen aus Pebble mit Beispieldaten.</p>
     </div>
   </section>
 
@@ -601,9 +578,9 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
   <section class="sec" id="designs" style="padding-top:40px">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Neu · Designs</p>
+        <p class="eyebrow">Designs</p>
         <h2>Fünf Formen, eigene Farben</h2>
-        <p>Die klassische Insel oder eine der neuen Formen. Jede bekommt auf Wunsch eine eigene Farbe und den Jahreszeiten-Effekt.</p>
+        <p>Du suchst dir die Form aus, die zu deinem Schreibtisch passt, und stellst dazu Farbe und Effekte ein.</p>
       </div>
       <div class="designs">
         <div class="shape-list" role="tablist" aria-label="Formen">
@@ -626,6 +603,20 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
       </div>
       <div class="seasons">
         <div>
+          <h3>Fertige Looks</h3>
+          <p>Ein Klick ändert Pille, großes Menü und Taskleiste zusammen. Hier siehst du sechs von zwölf. Eigene Looks kannst du speichern, und ein Knopf holt den alten zurück.</p>
+        </div>
+        <div class="look-row">
+          <figure><img src="bilder/look_nacht.webp" width="426" height="159" alt="Pille im Look Nacht" loading="lazy"><figcaption>Nacht</figcaption></figure>
+          <figure><img src="bilder/look_schnee.webp" width="426" height="159" alt="Pille im Look Schnee" loading="lazy"><figcaption>Schnee</figcaption></figure>
+          <figure><img src="bilder/look_papier.webp" width="426" height="159" alt="Pille im Look Papier" loading="lazy"><figcaption>Papier</figcaption></figure>
+          <figure><img src="bilder/look_salbei.webp" width="426" height="159" alt="Pille im Look Salbei" loading="lazy"><figcaption>Salbei</figcaption></figure>
+          <figure><img src="bilder/look_abendrot.webp" width="426" height="159" alt="Pille im Look Abendrot" loading="lazy"><figcaption>Abendrot</figcaption></figure>
+          <figure><img src="bilder/look_meer.webp" width="426" height="159" alt="Pille im Look Meer" loading="lazy"><figcaption>Meer</figcaption></figure>
+        </div>
+      </div>
+      <div class="seasons">
+        <div>
           <h3>Jahreszeiten</h3>
           <p>Blüten im Frühling, Glühwürmchen im Sommer, Blätter im Herbst und Schnee im Winter. Pebble wechselt am Monatsanfang von selbst, zu jeder Form und auch in der Discord-Pille.</p>
         </div>
@@ -636,87 +627,6 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
           <figure><img src="bilder/zeit_winter.webp" alt="Pille mit Schneefall" loading="lazy"><figcaption>Winter</figcaption></figure>
         </div>
       </div>
-      <div class="design-facts">
-        <div><h3>Eigene Farbe</h3><p>Für Milchglas, Farbfläche, Bild und Kacheln: Farbe aus der Liste, per Regler oder mit der Pipette vom Bildschirm.</p></div>
-        <div><h3>Cover im Hintergrund</h3><p>Die Musik-Ansicht nimmt die Farben des Covers auf, ruhig oder kräftig. Beim Aufklappen fliegt das Cover mit.</p></div>
-        <div><h3>Passt auf jeden Bildschirm</h3><p>Auf HD-Bildschirmen und Laptops werden die neuen Formen etwas kleiner, die Schrift bleibt gut lesbar.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FUNKTIONEN ================= -->
-  <section class="sec" id="funktionen" style="padding-top:40px">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Funktionen</p>
-        <h2>Was Pebble alles kann</h2>
-        <p>Vieles, was du sonst in Ecken, Fenstern und Einstellungen suchst, findest du hier an einer Stelle.</p>
-      </div>
-      <div class="bento">
-        <article class="tile t-music">
-          <h3>Musik, immer im Blick.</h3>
-          <p>Cover, Titel, Fortschritt und Steuerung für Spotify, YouTube im Browser und jede App, die Windows ihre Musik meldet. Die Pille leuchtet sanft in der Farbe des Covers. Dazu Zufall und Wiederholen, ein Visualizer, ein Schlaftimer und die Wahl, welche App gerade angezeigt wird.</p>
-          <div class="vis">
-            <div class="card-pill" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 60px rgba(255,94,138,.25)">
-              <div class="m-top">
-                <div class="cover"></div>
-                <div class="m-title"><b>Nachtfahrt</b><span>Lumen Bay</span></div>
-                <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="m-prog"><span>1:12</span><div class="bar"><i></i></div><span>-2:03</span></div>
-            </div>
-          </div>
-        </article>
-        <article class="tile t-vol">
-          <h3>Lautstärke und Mixer</h3>
-          <p>Ersetzt die Windows-Anzeige. Mausrad über der Pille regelt laut und leise, der Mixer jede App einzeln. Ein Tipp auf den Gerätenamen wechselt zwischen Headset und Lautsprecher, <span class="kbd">Strg+Alt+M</span> schaltet das Mikrofon stumm.</p>
-          <div class="vis mix">
-            <div class="mix-row"><span class="ic" style="background:linear-gradient(135deg,#1ed760,#119c45)"></span><span class="tr"><i style="width:72%"></i></span><span class="num">72</span></div>
-            <div class="mix-row"><span class="ic" style="background:linear-gradient(135deg,#8b9bff,#5865f2)"></span><span class="tr"><i style="width:48%"></i></span><span class="num">48</span></div>
-            <div class="mix-row"><span class="ic" style="background:linear-gradient(135deg,#ffb36b,#ff6b3d)"></span><span class="tr"><i style="width:90%"></i></span><span class="num">90</span></div>
-          </div>
-        </article>
-        <article class="tile t-note">
-          <h3>Keine Nachricht verpassen.</h3>
-          <p>Neue Mitteilungen erscheinen oben in der Pille. Die Glocke hält die letzten 50 bereit, falls du mal nicht hingesehen hast. Mit Ruhezeiten und stummen Apps bleibt es still, wenn du willst, und im Fokus sammelt Pebble alles für später.</p>
-          <div class="vis notes">
-            <div class="note"><div class="app-icon"><svg><use href="#i-chat"/></svg></div><div class="t"><small>CHAT · JETZT</small><b>Lena</b><p>Kommst du heute noch vorbei? Ich hab Pizza.</p></div></div>
-            <div class="note"><div class="app-icon" style="background:linear-gradient(160deg,#8b9bff,#5865f2)"><svg><use href="#i-chat"/></svg></div><div class="t"><small>SERVER · VOR 5 MIN</small><b>Jonas</b><p>Heute Abend wieder zocken?</p></div></div>
-          </div>
-        </article>
-        <article class="tile t-timer">
-          <h3>Timer, Stoppuhr und Fokus</h3>
-          <p>Du startest sie mit einem Rechtsklick auf die Pille. Der Ring zeigt die Restzeit, der Fokus-Modus wechselt Arbeit und Pause, ein Klingelton holt dich zurück.</p>
-          <div class="vis timer-vis">
-            <svg class="ring" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/><text x="60" y="68" text-anchor="middle">17:30</text></svg>
-            <div class="seg" aria-hidden="true"><span>Timer</span><span>Stoppuhr</span><span class="on">Fokus</span></div>
-          </div>
-        </article>
-        <article class="tile t-cal">
-          <h3>Dein Tag auf einen Blick.</h3>
-          <p>Nächster Termin und Wetter in der Uhr-Ansicht, eigene Erinnerungen direkt in der Pille. Eine Minute vor Teams-, Zoom- oder Meet-Terminen erscheint „Beitreten“. Dazu Weltuhren, ein Wecker und eine Schnellnotiz.</p>
-          <div class="vis cal">
-            <div class="cal-row"><svg style="color:var(--orange)"><use href="#i-cal"/></svg>Training<span class="when">18:30</span></div>
-            <div class="cal-row"><svg style="color:var(--orange)"><use href="#i-sun"/></svg>Leicht bewölkt<span class="when">12 °C</span></div>
-          </div>
-        </article>
-        <article class="tile t-live">
-          <h3>Downloads und Hinweise</h3>
-          <p>Downloads mit Menge und Tempo, ein roter Punkt bei Bildschirmaufnahmen, ein farbiger Punkt, wenn Mikrofon oder Kamera an sind. Pebble sagt auch Bescheid, wenn das Internet weg ist, das VPN wechselt, ein Update auf den Neustart wartet oder die Festplatte voll wird.</p>
-          <div class="vis live-vis">
-            <div class="mini-pill"><svg width="18" height="18" style="color:var(--blue)"><use href="#i-down"/></svg><span class="num" style="color:var(--blue)">418 MB</span></div>
-            <div class="mini-pill"><span class="dotrow"><span class="dot" style="background:var(--orange)"></span><span class="dot" style="background:var(--green)"></span></span><span style="font-size:13px;color:var(--muted)">Mikro · Kamera</span></div>
-          </div>
-        </article>
-        <article class="tile t-split">
-          <h3>Zwei Dinge gleichzeitig</h3>
-          <p>Musik und Timer gleichzeitig? Eine kleine Blase daneben zeigt das Zweite.</p>
-          <div class="vis split-vis">
-            <div class="mini-pill"><div class="cover" style="width:26px;height:26px;border-radius:7px"></div><div class="wave" style="height:18px"><i></i><i></i><i></i><i></i></div></div>
-            <div class="bubble"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,159,10,.25)" stroke-width="2.6"/><circle cx="12" cy="12" r="9" fill="none" stroke="#ff9f0a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="20" transform="rotate(-90 12 12)"/></svg></div>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -725,15 +635,17 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap stream-grid">
       <div class="stream-copy">
-        <p class="eyebrow" style="color:var(--red)">Neu · Für OBS Studio</p>
+        <p class="eyebrow">Für OBS Studio</p>
         <h2>Ein Stream Deck<br>in der Pille</h2>
         <p>Szenen per Klick wechseln, live gehen, aufnehmen und das Mikro stumm schalten. Solange du streamst, zeigt die Pille deine Sendezeit. Live geht es erst beim zweiten Tippen, damit nichts aus Versehen passiert.</p>
         <p>Außerdem: Quellen an- und ausschalten, einen Clip der letzten Sekunden speichern, Marker setzen, eine Warnung bei verlorenen Bildern und deinen Twitch-Chat mitlesen.</p>
-        <ol class="steps">
-          <li><span>In OBS <b>Werkzeuge → WebSocket-Servereinstellungen</b> öffnen.</span></li>
-          <li><span><b>„WebSocket-Server aktivieren“</b> anhaken.</span></li>
-          <li><span>Pebble findet OBS dann von selbst, du musst <b>kein Passwort</b> eintippen.</span></li>
-        </ol>
+        <details class="fold"><summary>So verbindest du OBS</summary>
+          <ol class="steps">
+            <li><span>In OBS <b>Werkzeuge → WebSocket-Servereinstellungen</b> öffnen.</span></li>
+            <li><span><b>„WebSocket-Server aktivieren“</b> anhaken.</span></li>
+            <li><span>Pebble findet OBS dann von selbst, du musst <b>kein Passwort</b> eintippen.</span></li>
+          </ol>
+        </details>
       </div>
       <div class="deck-col">
         <div class="deck" id="deck">
@@ -752,48 +664,104 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
             <button class="scene">Pause</button>
           </div>
         </div>
-        <div class="mini-pill deck-pill" id="deckPill" style="width:240px;opacity:.35"><span class="rec" id="deckPillDot" style="width:10px;height:10px;animation:none;background:var(--dim)"></span><span class="num" id="deckPillText" style="font-size:13px;color:var(--dim)">nicht live</span></div>
+        <div class="mini-pill deck-pill" id="deckPill" style="width:240px;opacity:.88"><span class="rec" id="deckPillDot" style="width:10px;height:10px;animation:none;background:var(--dim)"></span><span class="num" id="deckPillText" style="font-size:13px;color:var(--dim)">nicht live</span></div>
         <p class="deck-hint">Probier es aus: Szenen antippen, zweimal auf „Live gehen“.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= DETAILS ================= -->
-  <section class="sec" id="details" style="padding-top:40px">
+  <!-- ================= RUHEBILD + SPIEL ================= -->
+  <section class="sec" id="extras">
+    <div class="wrap duo">
+      <article>
+        <figure><img src="bilder/ruhebild.webp" width="1240" height="698" alt="Ruhebild mit großer Uhr, Song und nächstem Termin" loading="lazy"></figure>
+        <h3>Ruhebild</h3>
+        <p>Machst du eine Pause, zeigt dein zweiter Bildschirm eine große Uhr, das Cover des Songs und den nächsten Termin. Du stellst ein, nach wie vielen Minuten es kommt und ob es bis zum nächsten Klick bleibt.</p>
+      </article>
+      <article>
+        <figure><img src="bilder/kieselgrube.webp" width="1240" height="665" alt="Das Spiel Kieselgrube: eine Burg und kleine Häuser auf der Wiese, darunter der Schacht" loading="lazy"></figure>
+        <h3>Kieselgrube</h3>
+        <p>Im großen Menü steckt ein kleines Spiel. Kiesel gräbt sich durch zehn Schichten, du kaufst bessere Hacken, holst Helfer dazu und baust oben auf der Wiese. Es startet nur, wenn du es selbst öffnest.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ALLE FUNKTIONEN ================= -->
+  <section class="sec" id="details">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Details</p>
-        <h2>Weitere Funktionen</h2>
+        <p class="eyebrow">Alles im Überblick</p>
+        <h2>Und was sonst noch drin ist</h2>
       </div>
-      <div class="details">
-        <div class="detail"><svg><use href="#i-game"/></svg><h3>Über Spielen</h3><p>Bleibt auch über Spielen und Videos im Vollbild sichtbar.</p></div>
-        <div class="detail"><svg><use href="#i-eyeoff"/></svg><h3>Komplett unsichtbar</h3><p>Mit einer Tastenkombination, die du selbst festlegst (z. B. <span class="kbd">Strg+Alt+P</span>), verschwindet Pebble ganz und Klicks gehen durch. Nochmal drücken, und die Pille ist zurück.</p></div>
-        <div class="detail"><svg><use href="#i-list"/></svg><h3>Spotify-Bibliothek</h3><p>Playlists und Lieblingssongs durchblättern und direkt abspielen.</p></div>
-        <div class="detail"><svg><use href="#i-moon"/></svg><h3>Nachtmodus</h3><p>Färbt den Bildschirm abends wärmer, Stärke per Regler.</p></div>
-        <div class="detail"><svg><use href="#i-key"/></svg><h3>Feststelltaste</h3><p>Kurze Anzeige beim Umschalten von Feststell- und Num-Taste.</p></div>
-        <div class="detail"><svg><use href="#i-copy"/></svg><h3>Kopiert und Screenshots</h3><p>„Kopiert“-Hinweis und Vorschau bei Screenshots. Der Text selbst wird nie gezeigt.</p></div>
-        <div class="detail"><svg><use href="#i-plug"/></svg><h3>Geräte und Akku</h3><p>Headset, Bluetooth und USB verbunden oder getrennt, Akku beim Einstecken.</p></div>
-        <div class="detail"><svg><use href="#i-palette"/></svg><h3>Designs und Formen</h3><p>Fünf Formen, sieben Designs, eigene Farben und Jahreszeiten. Größe, Schrift und Abstand einstellbar.</p></div>
-        <div class="detail"><svg><use href="#i-leaf"/></svg><h3>Sparsam</h3><p>Reagiert auf Ereignisse statt ständig nachzufragen. Im Ruhezustand braucht Pebble praktisch keine Rechenzeit.</p></div>
-        <div class="detail"><svg><use href="#i-lock"/></svg><h3>Bleibt bei dir</h3><p>Der Mitteilungsverlauf liegt nur im Arbeitsspeicher. Nachrichteninhalte werden nie gespeichert.</p></div>
-        <div class="detail"><svg><use href="#i-idle"/></svg><h3>Ein Gesicht</h3><p>In Ruhe blinzelt Pebble, schaut sich um und freut sich mit dir. Nach Mitternacht wird es müde, zu Weihnachten trägt es Deko, und kitzeln lässt es sich auch.</p></div>
-        <div class="detail"><svg><use href="#i-bell"/></svg><h3>Ein Klingelton</h3><p>Timer und Fokus klingeln, bis du auf die Pille klickst.</p></div>
-        <div class="detail"><svg><use href="#i-lyrics"/></svg><h3>Songtext</h3><p>Der Text läuft im Takt mit, auf Wunsch als kleine Liedtext-Pille unter Pebble, die in der Coverfarbe leuchtet.</p></div>
-        <div class="detail"><svg><use href="#i-tray"/></svg><h3>Datei-Ablage</h3><p>Dateien auf die Pille ziehen, parken und später wieder herausziehen. Praktisch, wenn du etwas zwischen zwei Ordnern hin- und herschiebst.</p></div>
-        <div class="detail"><svg><use href="#i-layers"/></svg><h3>Profile</h3><p>Arbeit, Gaming und Stream mit eigenen Einstellungen. Auf Wunsch wechselt Pebble von selbst.</p></div>
-        <div class="detail"><svg><use href="#i-gauge"/></svg><h3>Leistung</h3><p>CPU, Arbeitsspeicher, Grafikkarte und Ping. Im Spiel erscheinen sie mit FPS als kleine Leiste in der Ecke.</p></div>
-        <div class="detail"><svg><use href="#i-eyeoff"/></svg><h3>Weicht von selbst</h3><p>Bei Präsentationen, im Vollbild oder beim Bildschirmteilen blendet Pebble sich auf Wunsch aus.</p></div>
-        <div class="detail"><svg><use href="#i-plug"/></svg><h3>Bluetooth-Akku</h3><p>Beim Verbinden zeigt Pebble, wie voll Kopfhörer und andere Bluetooth-Geräte noch sind.</p></div>
-        <div class="detail"><svg><use href="#i-key"/></svg><h3>Mit der Tastatur</h3><p>Pebble lässt sich auch ganz ohne Maus öffnen und bedienen. Tastenkombinationen legst du selbst fest.</p></div>
-        <div class="detail"><svg><use href="#i-copy"/></svg><h3>Einstellungen mitnehmen</h3><p>Alles als Datei sichern und auf dem nächsten PC wieder laden. Passwörter bleiben auf dem alten PC.</p></div>
-        <div class="detail"><svg><use href="#i-headset"/></svg><h3>Discord</h3><p>Im Call zeigt eine eigene Pille, wer spricht, mit Bild und Leuchten. Mikro und Ton per Klick, auf Wunsch auf einem zweiten Bildschirm.</p></div>
-        <div class="detail"><svg><use href="#i-wave"/></svg><h3>FL Studio</h3><p>Projekt, Tempo, Tonart und Lautheit in der Pille, fertige Exporte zum Herausziehen und eine Warnung, wenn die CPU knapp wird.</p></div>
-        <div class="detail"><svg><use href="#i-music"/></svg><h3>iTape</h3><p>Eigene Songs aus iTape mit Liedtext, auf Wunsch weich zwischen Spotify-Songs gemischt.</p></div>
-        <div class="detail"><svg><use href="#i-battery"/></svg><h3>Akku-Pille</h3><p>Laptop, Maus, Kopfhörer und andere Bluetooth-Geräte auf einen Blick, mit Warnung, bevor etwas leer ist.</p></div>
-        <div class="detail"><svg><use href="#i-tools"/></svg><h3>Werkzeuge</h3><p>Rechner, Aufgaben, Farbpipette und Sprachnotiz, direkt in der Pille.</p></div>
-        <div class="detail"><svg><use href="#i-copy"/></svg><h3>Zwischenablage-Verlauf</h3><p>Die letzten 20 kopierten Texte, antippen kopiert sie wieder. Nur im Arbeitsspeicher, Passwort-Manager nie.</p></div>
-        <div class="detail"><svg><use href="#i-clock"/></svg><h3>Bildschirmzeit</h3><p>Wie lange du heute am PC warst, mit kurzem Tagesrückblick und Erinnerung an Trinken und Augenpausen.</p></div>
-        <div class="detail"><svg><use href="#i-game"/></svg><h3>Spiele und Steam</h3><p>Steam-Downloads mit Tempo, Spielzeit, und ob dein Minecraft-Server online ist.</p></div>
+      <div class="groups">
+        <details class="group">
+          <summary><span>Musik und Ton</span></summary>
+          <div class="items">
+          <div><h4>Musik steuern</h4><p>Cover, Titel, Fortschritt und Tasten für Spotify, YouTube im Browser und jede App, die Windows ihre Musik meldet. Dazu Zufall und Wiederholen, ein Visualizer und ein Schlaftimer.</p></div>
+          <div><h4>Songtext</h4><p>Der Text läuft im Takt mit, auf Wunsch in einer eigenen kleinen Pille darunter, die in der Farbe des Covers leuchtet.</p></div>
+          <div><h4>Spotify-Bibliothek</h4><p>Playlists und Lieblingssongs durchblättern und direkt abspielen.</p></div>
+          <div><h4>iTape</h4><p>Eigene Songs aus iTape mit Liedtext, auf Wunsch zwischen deine Spotify-Songs gemischt.</p></div>
+          <div><h4>Lautstärke und Mixer</h4><p>Ersetzt die Anzeige von Windows. Mit dem Mausrad über der Pille wird es lauter und leiser, im Mixer regelst du jede App einzeln.</p></div>
+          <div><h4>Headset und Mikrofon</h4><p>Ein Tipp auf den Gerätenamen wechselt zwischen Headset und Lautsprecher. <span class="kbd">Strg+Alt+M</span> schaltet das Mikrofon stumm.</p></div>
+          </div>
+        </details>
+        <details class="group">
+          <summary><span>Mitteilungen, Termine und Timer</span></summary>
+          <div class="items">
+          <div><h4>Mitteilungen</h4><p>Neue Nachrichten erscheinen oben in der Pille, die Glocke hebt die letzten 50 auf. Ruhezeiten und stumme Apps stellst du selbst ein.</p></div>
+          <div><h4>Termine und Wetter</h4><p>Die Uhr-Ansicht zeigt den nächsten Termin und das Wetter. Eine Minute vor einem Termin in Teams, Zoom oder Meet erscheint „Beitreten“.</p></div>
+          <div><h4>Timer, Stoppuhr und Fokus</h4><p>Du startest sie mit einem Rechtsklick auf die Pille. Der Fokus-Modus wechselt zwischen Arbeit und Pause und hebt Mitteilungen für später auf. Am Ende klingelt es, bis du klickst.</p></div>
+          <div><h4>Wecker, Weltuhren, Schnellnotiz</h4><p>Andere Zeitzonen im Blick, ein Wecker und eine Notiz für zwischendurch.</p></div>
+          <div><h4>Zwei Dinge gleichzeitig</h4><p>Läuft neben der Musik noch ein Timer, steht er in einer kleinen Blase daneben.</p></div>
+          <div><h4>Bildschirmzeit</h4><p>Wie lange du heute am PC warst, mit einem kurzen Tagesrückblick und Erinnerungen an Trinken und Augenpausen.</p></div>
+          </div>
+        </details>
+        <details class="group">
+          <summary><span>Discord, FL Studio und Spiele</span></summary>
+          <div class="items">
+          <div><h4>Discord</h4><p>Im Call zeigt eine eigene Pille, wer spricht. Mikro und Ton schaltest du per Klick, und auf Wunsch liegt sie auf dem zweiten Bildschirm.</p></div>
+          <div><h4>FL Studio</h4><p>Projekt, Tempo, Tonart und Lautheit in der Pille. Fertige Exporte ziehst du von dort direkt heraus, und wenn die CPU knapp wird, sagt Pebble Bescheid.</p></div>
+          <div><h4>Spiele und Steam</h4><p>Steam-Downloads mit Tempo, deine Spielzeit und ob dein Minecraft-Server online ist.</p></div>
+          <div><h4>Leistung</h4><p>CPU, Arbeitsspeicher, Grafikkarte und Ping. Im Spiel stehen sie mit den FPS als kleine Leiste in der Ecke.</p></div>
+          <div><h4>Über Spielen</h4><p>Die Pille bleibt auch über Spielen und Videos im Vollbild sichtbar.</p></div>
+          </div>
+        </details>
+        <details class="group">
+          <summary><span>Kleine Helfer</span></summary>
+          <div class="items">
+          <div><h4>Datei-Ablage</h4><p>Dateien auf die Pille ziehen, dort liegen lassen und später woanders wieder herausziehen.</p></div>
+          <div><h4>Werkzeuge</h4><p>Rechner, Aufgaben, Farbpipette und Sprachnotiz.</p></div>
+          <div><h4>Zwischenablage-Verlauf</h4><p>Die letzten 20 kopierten Texte. Ein Tipp kopiert sie wieder. Sie liegen nur im Arbeitsspeicher, und Passwort-Manager sind ausgenommen.</p></div>
+          <div><h4>Kopiert und Screenshots</h4><p>Ein kurzer Hinweis beim Kopieren und eine Vorschau bei Screenshots. Den kopierten Text zeigt der Hinweis nicht.</p></div>
+          <div><h4>Downloads und Hinweise</h4><p>Downloads mit Menge und Tempo. Pebble zeigt auch, wenn Mikrofon oder Kamera an sind, das Internet weg ist, ein Update auf den Neustart wartet oder die Festplatte voll wird.</p></div>
+          <div><h4>Akku</h4><p>Laptop, Maus, Kopfhörer und andere Bluetooth-Geräte auf einen Blick, mit Warnung, bevor etwas leer ist.</p></div>
+          <div><h4>Nachtmodus</h4><p>Färbt den Bildschirm abends wärmer, die Stärke regelst du selbst.</p></div>
+          <div><h4>Feststelltaste</h4><p>Eine kurze Anzeige, wenn du Feststell- oder Num-Taste umschaltest.</p></div>
+          </div>
+        </details>
+        <details class="group">
+          <summary><span>Aussehen und Bedienung</span></summary>
+          <div class="items">
+          <div><h4>Eigene Farbe</h4><p>Für Milchglas, Farbfläche, Bild und Kacheln: aus der Liste, per Regler oder mit der Pipette vom Bildschirm.</p></div>
+          <div><h4>Rand als Anzeige</h4><p>Der Rand der Pille füllt sich, solange ein Timer oder Download läuft.</p></div>
+          <div><h4>Startseite einrichten</h4><p>Die Karten im großen Menü lassen sich verschieben, breiter machen und ausblenden.</p></div>
+          <div><h4>Designs teilen</h4><p>Leiste und Pille als Code weitergeben. Fremde Designs kannst du erst ansehen oder zehn Minuten testen.</p></div>
+          <div><h4>Ein Gesicht</h4><p>In Ruhe blinzelt Pebble und schaut sich um. Nach Mitternacht wird es müde, und kitzeln lässt es sich auch.</p></div>
+          <div><h4>Unsichtbar per Taste</h4><p>Mit einer Tastenkombination, zum Beispiel <span class="kbd">Strg+Alt+P</span>, verschwindet Pebble ganz und Klicks gehen durch.</p></div>
+          <div><h4>Weicht von selbst</h4><p>Bei Präsentationen, im Vollbild oder beim Bildschirmteilen blendet sich Pebble auf Wunsch aus.</p></div>
+          <div><h4>Mit der Tastatur</h4><p>Pebble lässt sich auch ohne Maus öffnen und bedienen.</p></div>
+          <div><h4>Profile</h4><p>Eigene Einstellungen für Arbeit, Gaming und Stream. Auf Wunsch wechselt Pebble von selbst.</p></div>
+          </div>
+        </details>
+        <details class="group">
+          <summary><span>Daten und Technik</span></summary>
+          <div class="items">
+          <div><h4>Was auf dem PC bleibt</h4><p>Mitteilungen und Termine verlassen deinen PC nicht. Wetter, Liedtexte und ein paar andere Funktionen brauchen das Internet, das steht genau in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div>
+          <div><h4>Sparsam</h4><p>Im Ruhezustand braucht Pebble kaum Rechenzeit. Mit „Ressourcen sparen“ kommt es auch bei Musik und im Discord-Gespräch mit weniger aus.</p></div>
+          <div><h4>Einstellungen mitnehmen</h4><p>Alles als Datei sichern und auf dem nächsten PC wieder laden. Passwörter bleiben auf dem alten PC.</p></div>
+          <div><h4>Passt auf jeden Bildschirm</h4><p>Auf Laptops und HD-Bildschirmen werden die Formen etwas kleiner, die Schrift bleibt gut lesbar.</p></div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -813,7 +781,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
             <li><svg><use href="#i-tick"/></svg>Für immer: Pille mit Musik, Akku, Timer und Uhr</li>
             <li><svg><use href="#i-tick"/></svg>Für immer: per eigener Tastenkombination komplett unsichtbar</li>
             <li><svg><use href="#i-tick"/></svg>7 Tage: alle Funktionen testen</li>
-            <li class="no"><svg><use href="#i-lockp"/></svg>Neue Formen und Jahreszeiten, Discord, FL Studio, Akku-Pille, Werkzeuge, eigene Taskleiste, Lautstärke und Mixer, Spotify, OBS und Twitch, Wetter, Termine, Mitteilungen, Songtext, Datei-Ablage, Profile und Leistungsanzeige nur mit Abo</li>
+            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
           </ul>
           <div class="cta">
             <a class="btn btn-big btn-gratis" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe" data-download><svg><use href="#i-down"/></svg>Gratis laden</a>
@@ -940,7 +908,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
     const red = live || rec;
     status.className = 'status ' + (red ? 'live' : 'ready');
     statusText.textContent = live ? 'LIVE ' + lt : rec ? 'REC ' + rt : 'Bereit';
-    dPill.style.opacity = red ? '1' : '.35';
+    dPill.style.opacity = red ? '1' : '.88';
     dDot.style.background = red ? 'var(--red)' : 'var(--dim)';
     dDot.style.animation = red && !reduce ? '' : 'none';
     dText.style.color = red ? 'var(--red)' : 'var(--dim)';
@@ -967,7 +935,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
   render();
 
   // ---------- Download: in der Vorschau (eingebettet) gibt es keine Datei
-  const framed = window.top !== window;
+  const framed = window.top !== window && !document.documentElement.classList.contains('nc-embed');
   const note = document.getElementById('dlNote');
   document.querySelectorAll('[data-download]').forEach(a => {
     a.addEventListener('click', (e) => {
