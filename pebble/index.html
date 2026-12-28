@@ -358,6 +358,11 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 .seasons { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; align-items: start; }
 .seasons h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 .seasons p { color: var(--muted); margin-top: 8px; }
+.walls { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
+.walls figure { margin: 0; }
+.walls img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.walls figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.walls + .feat { margin-top: 96px; }
 .season-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .season-row figure { margin: 0; }
 .season-row img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: top center; border-radius: 12px; background: #3b3d46; }
@@ -400,7 +405,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 @media (max-width: 900px) {
   .feat, .feat.rev, .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .feat.rev > div { order: 0; }
-  .feat + .feat { margin-top: 64px; }
+  .feat + .feat, .walls + .feat { margin-top: 64px; }
   .duo { gap: 52px; }
   .group .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -411,7 +416,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
   .shape-list button { padding: 8px 14px; white-space: nowrap; }
   .shape-list button span { display: none; }
 }
-@media (max-width: 560px) { .shape-stage { min-height: 0; padding-bottom: 12px; } .season-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .shape-stage { min-height: 0; padding-bottom: 12px; } .season-row, .walls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 <style>.all-apps{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.all-apps:hover{color:var(--fg)}</style>
 </head>
@@ -573,7 +578,27 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
         <figure class="shot full"><img src="bilder/widgets.webp" width="1240" height="658" alt="Widgets auf dem Desktop: FL Studio mit den letzten Projekten, eine Aktie mit Kurve, Wetter, Programme, Termine, Musik und eine Notiz" loading="lazy"></figure>
       </article>
 
-      <article class="feat" id="taskleiste">
+      <article class="feat" id="hintergrund">
+        <div>
+          <h3>Desktop-Hintergründe</h3>
+          <p>In Pebble stecken 49 eigene Hintergründe, von schlicht über Anime und Horror bis Weltraum. Ein Klick legt einen auf den Desktop, auf Wunsch auf jeden Bildschirm einen anderen. Eigene Bilder und einfache Farben gehen auch.</p>
+          <p>Zwölf davon bewegen sich und reagieren auf die Maus. Hältst du sie still, kommen im Teich die Kois näher, und die beschlagene Scheibe wischst du mit ihr frei. Drei machen bei deiner Musik mit.</p>
+          <p>Gefällt es dir nicht, holt ein Klick dein altes Bild zurück.</p>
+        </div>
+        <figure class="shot full"><img src="bilder/hintergrund.webp" width="1240" height="698" alt="Bewegter Hintergrund Koi-Teich: Kois schwimmen über dunkle Steine, in den Ecken Seerosen" loading="lazy"></figure>
+      </article>
+      <div class="walls">
+        <figure><img src="bilder/hg_anime.webp" width="560" height="315" alt="Sommertag: Strommasten auf einer Wiese am Meer, große weiße Wolke" loading="lazy"><figcaption>Anime</figcaption></figure>
+        <figure><img src="bilder/hg_horror.webp" width="560" height="315" alt="Das Anwesen: dunkles Haus auf einem Hügel vor dem Vollmond" loading="lazy"><figcaption>Horror</figcaption></figure>
+        <figure><img src="bilder/hg_auto.webp" width="560" height="315" alt="Schwarzer Sportwagen auf nassem Asphalt in der Dämmerung" loading="lazy"><figcaption>Auto</figcaption></figure>
+        <figure><img src="bilder/hg_weltraum.webp" width="560" height="315" alt="Planet mit Ringen vor Sternen" loading="lazy"><figcaption>Weltraum</figcaption></figure>
+        <figure><img src="bilder/hg_gemuetlich.webp" width="560" height="315" alt="Katze am Fenster, draußen schneit es" loading="lazy"><figcaption>Gemütlich</figcaption></figure>
+        <figure><img src="bilder/hg_gaming.webp" width="560" height="315" alt="Pixelbild: Zelt am See vor Bergen bei Nacht" loading="lazy"><figcaption>Gaming</figcaption></figure>
+        <figure><img src="bilder/hg_musik.webp" width="560" height="315" alt="Schallplatte aus der Nähe mit orangem Etikett" loading="lazy"><figcaption>Musik</figcaption></figure>
+        <figure><img src="bilder/hg_schlicht.webp" width="560" height="315" alt="Heller Raum mit zwei Bögen und einer orangen Kugel" loading="lazy"><figcaption>Schlicht</figcaption></figure>
+      </div>
+
+      <article class="feat rev" id="taskleiste">
         <div>
           <h3>Eigene Taskleiste und Startmenü</h3>
           <p>Pebble kann die Taskleiste von Windows ersetzen. Du nimmst eine von zwölf Vorlagen oder baust dir selbst eine, mit eigener Form, Farbe und Position. An den Symbolen siehst du ungelesene Nachrichten und laufende Downloads.</p>
@@ -804,7 +829,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
             <li><svg><use href="#i-tick"/></svg>Für immer: Pille mit Musik, Akku, Timer und Uhr</li>
             <li><svg><use href="#i-tick"/></svg>Für immer: per eigener Tastenkombination komplett unsichtbar</li>
             <li><svg><use href="#i-tick"/></svg>7 Tage: alle Funktionen testen</li>
-            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, Widgets, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Ideen-Recorder, Fenster-Anordnungen, Text aus Bild, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
+            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, Widgets, Desktop-Hintergründe, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Ideen-Recorder, Fenster-Anordnungen, Text aus Bild, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
           </ul>
           <div class="cta">
             <a class="btn btn-big btn-gratis" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe" data-download><svg><use href="#i-down"/></svg>Gratis laden</a>
