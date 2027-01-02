@@ -362,7 +362,20 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 .walls figure { margin: 0; }
 .walls img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .walls figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.walls + .feat { margin-top: 96px; }
+.walls + .sets, .sets + .feat { margin-top: 96px; }
+/* Desktop-Sets: ein großes Bild, darüber die sechs Namen zum Umschalten */
+.sets-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px 52px; align-items: start; }
+.sets h3 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.12; }
+.sets p { color: var(--muted); max-width: 60ch; }
+.sets p + p { margin-top: 14px; }
+.set-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 30px 0 14px; }
+.set-tabs button { padding: 9px 15px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.set-tabs button:hover { background: var(--surface); color: var(--fg); }
+.set-tabs button[aria-selected="true"] { background: var(--surface); border-color: var(--line); color: var(--fg); }
+.set-stage { margin: 0; border-radius: 16px; overflow: hidden; background: var(--surface); aspect-ratio: 16 / 9; }
+.set-stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.set-stage img[data-set="schlicht"] { object-position: center; }
+.set-stage img[hidden] { display: none; }
 .season-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .season-row figure { margin: 0; }
 .season-row img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: top center; border-radius: 12px; background: #3b3d46; }
@@ -405,7 +418,8 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 @media (max-width: 900px) {
   .feat, .feat.rev, .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .feat.rev > div { order: 0; }
-  .feat + .feat, .walls + .feat { margin-top: 64px; }
+  .feat + .feat, .walls + .sets, .sets + .feat { margin-top: 64px; }
+  .sets-text { grid-template-columns: minmax(0, 1fr); }
   .duo { gap: 52px; }
   .group .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -416,7 +430,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
   .shape-list button { padding: 8px 14px; white-space: nowrap; }
   .shape-list button span { display: none; }
 }
-@media (max-width: 560px) { .shape-stage { min-height: 0; padding-bottom: 12px; } .season-row, .walls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .set-stage { aspect-ratio: 1; } .set-tabs { gap: 4px; margin-top: 22px; } .set-tabs button { padding: 8px 12px; } .shape-stage { min-height: 0; padding-bottom: 12px; } .season-row, .walls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 <style>.all-apps{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.all-apps:hover{color:var(--fg)}</style>
 </head>
@@ -572,7 +586,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
       <article class="feat rev" id="widgets">
         <div>
           <h3>Widgets für den Desktop</h3>
-          <p>Leg dir Programme, Musik, Wetter, Termine, Notizen oder Aktien auf den Desktop. Ein Klick auf ein Programm startet es, und über das Widget von FL Studio öffnest du deine letzten Projekte.</p>
+          <p>Leg dir Programme, Musik, eine Uhr, Wetter, Termine, Notizen oder Aktien auf den Desktop. Ein Klick auf ein Programm startet es, und über das Widget von FL Studio öffnest du deine letzten Projekte.</p>
           <p>Größe und Aussehen stellst du für jedes Widget einzeln ein. Für die Aktienkurse brauchst du einen eigenen kostenlosen Schlüssel von Twelve Data, Pebble führt dich beim Einrichten hin.</p>
         </div>
         <figure class="shot full"><img src="bilder/widgets.webp" width="1240" height="658" alt="Widgets auf dem Desktop: FL Studio mit den letzten Projekten, eine Aktie mit Kurve, Wetter, Programme, Termine, Musik und eine Notiz" loading="lazy"></figure>
@@ -597,6 +611,32 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
         <figure><img src="bilder/hg_musik.webp" width="560" height="315" alt="Schallplatte aus der Nähe mit orangem Etikett" loading="lazy"><figcaption>Musik</figcaption></figure>
         <figure><img src="bilder/hg_schlicht.webp" width="560" height="315" alt="Heller Raum mit zwei Bögen und einer orangen Kugel" loading="lazy"><figcaption>Schlicht</figcaption></figure>
       </div>
+
+      <article class="sets" id="sets">
+        <div class="sets-text">
+          <h3>Desktop-Sets</h3>
+          <div>
+            <p>Ein Klick legt Hintergrund und Widgets zusammen auf den Desktop. Sechs Sets sind schon fertig. Die Programme, Termine und Notizen darin sind deine eigenen, und verschieben kannst du alles.</p>
+            <p>Auch deinen jetzigen Desktop kannst du als Set speichern. Mit „Zurück zu meinem Desktop“ ist alles wieder wie vorher.</p>
+          </div>
+        </div>
+        <div class="set-tabs" role="tablist" aria-label="Desktop-Set ansehen">
+          <button type="button" role="tab" aria-selected="true" data-set="studio">Studio</button>
+          <button type="button" role="tab" aria-selected="false" data-set="gaming">Gaming</button>
+          <button type="button" role="tab" aria-selected="false" data-set="schlicht">Schlicht</button>
+          <button type="button" role="tab" aria-selected="false" data-set="alltag">Alltag</button>
+          <button type="button" role="tab" aria-selected="false" data-set="anime">Anime</button>
+          <button type="button" role="tab" aria-selected="false" data-set="gemuetlich">Gemütlich</button>
+        </div>
+        <figure class="set-stage">
+          <img src="bilder/set_studio.webp" width="2240" height="1260" alt="Set Studio: Schallplatte als Hintergrund, rechts Uhr, FL Studio mit den letzten Projekten, Musik, Notiz und Termine" data-set="studio" loading="lazy">
+          <img src="bilder/set_gaming.webp" width="2240" height="1260" alt="Set Gaming: leuchtende Tastatur als Hintergrund, dazu Zeigeruhr, VALORANT, Musik, Discord, Steam und League of Legends" data-set="gaming" loading="lazy" hidden>
+          <img src="bilder/set_schlicht.webp" width="2240" height="1260" alt="Set Schlicht: helle Hügel aus Papier, in der Mitte eine große Uhr und die Musik" data-set="schlicht" loading="lazy" hidden>
+          <img src="bilder/set_alltag.webp" width="2240" height="1260" alt="Set Alltag: Bergsee als Hintergrund, rechts Wetter, Termine, Notiz und vier Programme" data-set="alltag" loading="lazy" hidden>
+          <img src="bilder/set_anime.webp" width="2240" height="1260" alt="Set Anime: Zug im Abendrot als Hintergrund, rechts Zeigeruhr, Musik und vier Programme" data-set="anime" loading="lazy" hidden>
+          <img src="bilder/set_gemuetlich.webp" width="2240" height="1260" alt="Set Gemütlich: Bücherregal als Hintergrund, rechts Uhr, Musik, Wetter und Notiz" data-set="gemuetlich" loading="lazy" hidden>
+        </figure>
+      </article>
 
       <article class="feat rev" id="taskleiste">
         <div>
@@ -829,7 +869,7 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
             <li><svg><use href="#i-tick"/></svg>Für immer: Pille mit Musik, Akku, Timer und Uhr</li>
             <li><svg><use href="#i-tick"/></svg>Für immer: per eigener Tastenkombination komplett unsichtbar</li>
             <li><svg><use href="#i-tick"/></svg>7 Tage: alle Funktionen testen</li>
-            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, Widgets, Desktop-Hintergründe, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Ideen-Recorder, Fenster-Anordnungen, Text aus Bild, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
+            <li class="no"><svg><use href="#i-lockp"/></svg>Nur mit Abo: Browser, Suche, Notizen und Task-Manager im großen Menü, Widgets, Desktop-Hintergründe, Desktop-Sets, eigene Taskleiste und Startmenü, Looks, neue Formen und Jahreszeiten, Ruhebild, Kieselgrube, Lautstärke und Mixer, Mitteilungen, Termine, Wetter, Songtext, Spotify-Bibliothek, OBS und Twitch, Discord, FL Studio, Werkzeuge, Ideen-Recorder, Fenster-Anordnungen, Text aus Bild, Datei-Ablage, Akku-Pille, Profile und Leistungsanzeige</li>
           </ul>
           <div class="cta">
             <a class="btn btn-big btn-gratis" href="https://github.com/Newxcall/launcher/releases/latest/download/NewcallLauncher.exe" data-download><svg><use href="#i-down"/></svg>Gratis laden</a>
@@ -1016,16 +1056,16 @@ html[data-theme="light"] .plan.free .amount, html[data-theme="light"] .plan .bad
 })();
 </script>
 <script>
-/* Formen umschalten */
-(function () {
-  var tabs = document.querySelectorAll('.shape-list [data-shape]'), imgs = document.querySelectorAll('.shape-stage img');
+/* Formen und Desktop-Sets umschalten */
+[['.shape-list button', '.shape-stage img', 'shape'], ['.set-tabs button', '.set-stage img', 'set']].forEach(function (g) {
+  var tabs = document.querySelectorAll(g[0]), imgs = document.querySelectorAll(g[1]), key = g[2];
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
-      imgs.forEach(function (i) { i.hidden = i.dataset.shape !== t.dataset.shape; });
+      imgs.forEach(function (i) { i.hidden = i.dataset[key] !== t.dataset[key]; });
     });
   });
-})();
+});
 </script>
 </body>
 </html>
